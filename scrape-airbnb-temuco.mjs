@@ -163,7 +163,7 @@ async function cardImageUrls(card) {
     .map((url, id) => ({ id, url }));
 }
 
-async function ultimasResenas(page, limit = 5) {
+async function ultimasResenas(page, limit = 3) {
   // La sección de reseñas usa carga diferida y no aparece en el DOM mientras
   // la página permanece en la cabecera del anuncio.
   await page.evaluate(() => window.scrollTo(0, Math.max(0, document.body.scrollHeight * 0.55))).catch(() => undefined);
@@ -245,6 +245,8 @@ async function listingDetails(context, listingUrl) {
     await detailPage.goto(listingUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
     await detailPage.locator('h1').first().waitFor({ state: 'visible', timeout: 30_000 });
     details.ultimas_resenas = await ultimasResenas(detailPage);
+    await detailPage.evaluate(() => window.scrollTo(0, 0)).catch(() => undefined);
+    await detailPage.waitForTimeout(300);
     const showAll = detailPage.getByRole('button', { name: /Mostrar todas las fotos/i }).first();
     if (await showAll.count()) {
       await showAll.click({ timeout: 10_000 });
@@ -252,12 +254,24 @@ async function listingDetails(context, listingUrl) {
       await gallery.waitFor({ state: 'visible', timeout: 10_000 });
 
       let previousCount = -1;
-      for (let index = 0; index < 12; index += 1) {
+      let unchangedRounds = 0;
+      for (let index = 0; index < 30; index += 1) {
         await capturePhotos(gallery);
         const currentCount = photos.size;
-        await gallery.evaluate((element) => element.scrollBy(0, element.scrollHeight)).catch(() => undefined);
-        await detailPage.waitForTimeout(300);
-        if (currentCount === previousCount) break;
+        const scrollState = await gallery.evaluate((element) => ({
+          before: element.scrollTop,
+          height: element.scrollHeight,
+          viewport: element.clientHeight
+        })).catch(() => ({ before: 0, height: 0, viewport: 0 }));
+        await gallery.evaluate((element) => element.scrollBy(0, Math.max(element.clientHeight * 0.85, 600))).catch(() => undefined);
+        await detailPage.waitForTimeout(700);
+        const after = await gallery.evaluate((element) => element.scrollTop).catch(() => scrollState.before);
+        if (currentCount === previousCount && after === scrollState.before) unchangedRounds += 1;
+        else unchangedRounds = 0;
+        if (unchangedRounds >= 2 || (scrollState.height > 0 && after + scrollState.viewport >= scrollState.height - 4)) {
+          await capturePhotos(gallery);
+          break;
+        }
         previousCount = currentCount;
       }
       await detailPage.keyboard.press('Escape');
@@ -303,6 +317,8 @@ async function extractListings(page) {
       precio_oferta,
       imagenes: await cardImageUrls(source),
       ultimas_resenas: [],
+      total_imagenes: 0,
+      total_resenas: 0,
       url
     });
   }
@@ -312,10 +328,13 @@ async function extractListings(page) {
     while (nextListing < listings.length) {
       const index = nextListing++;
       const listing = listings[index];
-      console.log(`Extrayendo fotos y reseñas de ${index + 1}/10...`);
+      console.log(`[${index + 1}/${listings.length}] Abriendo ${listing.id_anuncio}: fotos y 3 reseñas...`);
       const details = await listingDetails(page.context(), listing.url);
       if (details.imagenes.length) listing.imagenes = details.imagenes;
       listing.ultimas_resenas = details.ultimas_resenas;
+      listing.total_imagenes = listing.imagenes.length;
+      listing.total_resenas = listing.ultimas_resenas.length;
+      console.log(`[${index + 1}/${listings.length}] ${listing.id_anuncio}: ${listing.total_imagenes} fotos, ${listing.total_resenas} reseñas guardadas.`);
     }
   });
   await Promise.all(workers);
@@ -339,8 +358,10 @@ async function main() {
   const url = searchUrl(checkin, checkout);
 
   try {
+    console.log(`Buscando alojamientos para ${checkin} → ${checkout}...`);
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
     const availableResults = await waitForSearchResults(page);
+    console.log(`Resultados detectados: ${availableResults}. Preparando los primeros 10...`);
     const listings = await extractListings(page);
     if (listings.length < 10) {
       const title = await page.title().catch(() => '');

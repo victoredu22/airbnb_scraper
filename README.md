@@ -32,7 +32,7 @@ Para ver el navegador mientras trabaja:
 npm run scrape -- --checkin 2026-08-15 --headed
 ```
 
-Genera un JSON con los metadatos, ranking, URL, precio y las cinco reseñas públicas más recientes de cada anuncio cuando Airbnb las muestra.
+Genera un JSON con los metadatos, ranking, URL, precio, las tres reseñas públicas más recientes y los totales `total_imagenes`/`total_resenas` de cada anuncio cuando Airbnb los muestra.
 
 ## Límites
 
@@ -47,4 +47,4 @@ Para exportar las características públicas de los cinco enlaces configurados:
 npm run scrape:propios
 ```
 
-Genera `salida/airbnb-deptos-propios.json`, con título, URL, capacidad, dormitorios, camas, baños, descripción, las cinco reseñas públicas más recientes (`ultimas_resenas`) y servicios que Airbnb muestre públicamente.
+Genera `salida/airbnb-deptos-propios.json`, con título, URL, capacidad, dormitorios, camas, baños, descripción, las tres reseñas públicas más recientes (`ultimas_resenas`), `total_resenas` y servicios que Airbnb muestre públicamente.

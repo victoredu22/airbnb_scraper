@@ -70,7 +70,7 @@ async function amenidades(page) {
   return result;
 }
 
-async function ultimasResenas(page, limit = 5) {
+async function ultimasResenas(page, limit = 3) {
   const titles = page.locator('div[id^="review_"][id$="_title"]');
   const count = await titles.count();
   if (!count) return [];
@@ -182,8 +182,12 @@ async function main() {
 
   try {
     for (const departamento of DEPARTAMENTOS) {
-      console.log(`Consultando ${departamento.nombre_referencia}...`);
-      resultados.push(await extraerDepartamento(page, departamento));
+      console.log(`[${resultados.length + 1}/${DEPARTAMENTOS.length}] Consultando ${departamento.nombre_referencia}...`);
+      const resultado = await extraerDepartamento(page, departamento);
+      resultado.total_imagenes = 0;
+      resultado.total_resenas = resultado.ultimas_resenas.length;
+      resultados.push(resultado);
+      console.log(`[${resultados.length}/${DEPARTAMENTOS.length}] ${departamento.nombre_referencia}: ${resultado.total_resenas} reseñas guardadas.`);
     }
   } finally {
     await browser.close();
