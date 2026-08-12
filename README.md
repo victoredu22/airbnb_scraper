@@ -47,4 +47,4 @@ Para exportar las características públicas de los cinco enlaces configurados:
 npm run scrape:propios
 ```
 
-Genera `salida/airbnb-deptos-propios.json`, con título, URL, capacidad, dormitorios, camas, baños, descripción y servicios que Airbnb muestre públicamente.
+Genera `salida/airbnb-deptos-propios.json`, con título, URL, capacidad, dormitorios, camas, baños, descripción, las cinco reseñas públicas más recientes (`ultimas_resenas`) y servicios que Airbnb muestre públicamente.

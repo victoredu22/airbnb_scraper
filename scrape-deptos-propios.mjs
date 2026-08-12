@@ -65,7 +65,73 @@ async function amenidades(page) {
   const dialog = page.getByRole('dialog').last();
   if (!(await dialog.count())) return [];
   await dialog.waitFor({ state: 'visible', timeout: 5_000 }).catch(() => undefined);
-  return cleanAmenityLines(await dialog.innerText().catch(() => ''));
+  const result = cleanAmenityLines(await dialog.innerText().catch(() => ''));
+  await page.keyboard.press('Escape').catch(() => undefined);
+  return result;
+}
+
+async function ultimasResenas(page, limit = 5) {
+  const titles = page.locator('div[id^="review_"][id$="_title"]');
+  const count = await titles.count();
+  if (!count) return [];
+
+  // Airbnb carga el carrusel de reseñas al acercarse a esa sección. Expandimos
+  // los textos truncados para guardar el comentario completo cuando es posible.
+  await titles.first().scrollIntoViewIfNeeded().catch(() => undefined);
+  await page.waitForTimeout(500);
+  const total = Math.min(count, limit);
+  for (let index = 0; index < total; index += 1) {
+    const card = titles.nth(index).locator('xpath=../../../..');
+    const more = card.getByRole('button', { name: /^Mostrar más$/i }).first();
+    if (await more.count()) await more.click({ timeout: 3_000 }).catch(() => undefined);
+  }
+
+  return page.evaluate((maxReviews) => {
+    const normalize = (value) => value.replace(/\s+/g, ' ').trim();
+    const punctuation = new Set([',', '·']);
+    const datePattern = /^(?:hace\s+.+|(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s+de\s+\d{4})$/i;
+    const titleNodes = [...document.querySelectorAll('div[id^="review_"][id$="_title"]')].slice(0, maxReviews);
+
+    return titleNodes.map((titleNode) => {
+      const heading = titleNode.querySelector('h3');
+      let card = titleNode;
+      // En la página pública actual, cuatro niveles sobre *_title contienen
+      // una sola reseña. El recorrido de respaldo tolera cambios menores de DOM.
+      for (let level = 0; level < 4 && card.parentElement; level += 1) card = card.parentElement;
+      if (card.querySelectorAll('h3').length !== 1 || !/Calificación:/i.test(card.innerText)) {
+        let candidate = titleNode;
+        for (let level = 0; level < 8 && candidate; level += 1, candidate = candidate.parentElement) {
+          if (candidate.querySelectorAll('h3').length === 1 && /Calificación:/i.test(candidate.innerText)) {
+            card = candidate;
+            if (candidate.innerText.split('\n').length > 8) break;
+          }
+        }
+      }
+
+      const lines = card.innerText.split('\n').map(normalize).filter(Boolean);
+      const ratingIndex = lines.findIndex((line) => /^Calificación:/i.test(line));
+      const ratingMatch = lines[ratingIndex]?.match(/([\d.,]+)\s+estrellas?/i);
+      const dateIndex = lines.findIndex((line, index) => index > ratingIndex && datePattern.test(line));
+      const contextIndex = lines.findIndex((line, index) => (
+        index > dateIndex && !punctuation.has(line) && !datePattern.test(line) &&
+        !/^Mostrar (?:más|menos)$/i.test(line)
+      ));
+      const commentStart = contextIndex >= 0 ? contextIndex + 1 : Math.max(ratingIndex + 1, 0);
+      const comentario = lines.slice(commentStart)
+        .filter((line) => !punctuation.has(line) && !/^Mostrar (?:más|menos)$/i.test(line))
+        .join(' ');
+      const profile = card.querySelector('a[href*="/users/profile/"]')?.href ?? null;
+
+      return {
+        nombre: heading ? normalize(heading.innerText) : null,
+        perfil_url: profile,
+        calificacion: ratingMatch ? Number(ratingMatch[1].replace(',', '.')) : null,
+        fecha: dateIndex >= 0 ? lines[dateIndex] : null,
+        contexto_estadia: contextIndex >= 0 ? lines[contextIndex] : null,
+        comentario: comentario || null
+      };
+    });
+  }, total);
 }
 
 async function extraerDepartamento(page, departamento) {
@@ -86,6 +152,7 @@ async function extraerDepartamento(page, departamento) {
   const schema = parseStructuredData(jsonScripts);
   const address = schema.address ?? {};
   const id = page.url().match(/\/rooms\/(\d+)/)?.[1] ?? null;
+  const resenas = await ultimasResenas(page);
   const servicios = await amenidades(page);
 
   return {
@@ -99,6 +166,7 @@ async function extraerDepartamento(page, departamento) {
     camas: firstNumber(texto, /(\d+)\s+camas?/i),
     banos: firstNumber(texto, /(\d+)\s+ba[ñn]os?/i),
     descripcion: schema.description ? normalizedText(schema.description) : null,
+    ultimas_resenas: resenas,
     servicios
   };
 }
