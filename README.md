@@ -32,7 +32,7 @@ Para ver el navegador mientras trabaja:
 npm run scrape -- --checkin 2026-08-15 --headed
 ```
 
-Genera un JSON con los metadatos, ranking, URL y precio cuando Airbnb los muestra.
+Genera un JSON con los metadatos, ranking, URL, precio y las cinco reseñas públicas más recientes de cada anuncio cuando Airbnb las muestra.
 
 ## Límites
 

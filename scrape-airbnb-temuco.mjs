@@ -140,10 +140,73 @@ async function cardImageUrls(card) {
     .map((url, id) => ({ id, url }));
 }
 
+async function ultimasResenas(page, limit = 5) {
+  // La sección de reseñas usa carga diferida y no aparece en el DOM mientras
+  // la página permanece en la cabecera del anuncio.
+  await page.evaluate(() => window.scrollTo(0, Math.max(0, document.body.scrollHeight * 0.55))).catch(() => undefined);
+  await page.waitForTimeout(1_000);
+  const titles = page.locator('div[id^="review_"][id$="_title"]');
+  const count = await titles.count();
+  if (!count) return [];
+
+  await titles.first().scrollIntoViewIfNeeded().catch(() => undefined);
+  await page.waitForTimeout(500);
+  const total = Math.min(count, limit);
+  for (let index = 0; index < total; index += 1) {
+    const card = titles.nth(index).locator('xpath=../../../..');
+    const more = card.getByRole('button', { name: /^Mostrar más$/i }).first();
+    if (await more.count()) await more.click({ timeout: 3_000 }).catch(() => undefined);
+  }
+
+  return page.evaluate((maxReviews) => {
+    const normalize = (value) => value.replace(/\s+/g, ' ').trim();
+    const punctuation = new Set([',', '·']);
+    const datePattern = /^(?:hace\s+.+|(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s+de\s+\d{4})$/i;
+    const titleNodes = [...document.querySelectorAll('div[id^="review_"][id$="_title"]')].slice(0, maxReviews);
+
+    return titleNodes.map((titleNode) => {
+      const heading = titleNode.querySelector('h3');
+      let card = titleNode;
+      for (let level = 0; level < 4 && card.parentElement; level += 1) card = card.parentElement;
+      if (card.querySelectorAll('h3').length !== 1 || !/Calificación:/i.test(card.innerText)) {
+        let candidate = titleNode;
+        for (let level = 0; level < 8 && candidate; level += 1, candidate = candidate.parentElement) {
+          if (candidate.querySelectorAll('h3').length === 1 && /Calificación:/i.test(candidate.innerText)) {
+            card = candidate;
+            if (candidate.innerText.split('\n').length > 8) break;
+          }
+        }
+      }
+
+      const lines = card.innerText.split('\n').map(normalize).filter(Boolean);
+      const ratingIndex = lines.findIndex((line) => /^Calificación:/i.test(line));
+      const ratingMatch = lines[ratingIndex]?.match(/([\d.,]+)\s+estrellas?/i);
+      const dateIndex = lines.findIndex((line, index) => index > ratingIndex && datePattern.test(line));
+      const contextIndex = lines.findIndex((line, index) => (
+        index > dateIndex && !punctuation.has(line) && !datePattern.test(line) &&
+        !/^Mostrar (?:más|menos)$/i.test(line)
+      ));
+      const commentStart = contextIndex >= 0 ? contextIndex + 1 : Math.max(ratingIndex + 1, 0);
+      const comentario = lines.slice(commentStart)
+        .filter((line) => !punctuation.has(line) && !/^Mostrar (?:más|menos)$/i.test(line))
+        .join(' ');
+
+      return {
+        nombre: heading ? normalize(heading.innerText) : null,
+        perfil_url: card.querySelector('a[href*="/users/profile/"]')?.href ?? null,
+        calificacion: ratingMatch ? Number(ratingMatch[1].replace(',', '.')) : null,
+        fecha: dateIndex >= 0 ? lines[dateIndex] : null,
+        contexto_estadia: contextIndex >= 0 ? lines[contextIndex] : null,
+        comentario: comentario || null
+      };
+    });
+  }, total);
+}
+
 async function listingDetails(context, listingUrl) {
   const detailPage = await context.newPage();
   const photos = new Map();
-  const details = { imagenes: [] };
+  const details = { imagenes: [], ultimas_resenas: [] };
   const capturePhotos = async (scope) => {
     const urls = await scope.locator('img').evaluateAll((images) => images
       .map((image) => image.currentSrc || image.getAttribute('src'))
@@ -158,6 +221,7 @@ async function listingDetails(context, listingUrl) {
   try {
     await detailPage.goto(listingUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
     await detailPage.locator('h1').first().waitFor({ state: 'visible', timeout: 30_000 });
+    details.ultimas_resenas = await ultimasResenas(detailPage);
     const showAll = detailPage.getByRole('button', { name: /Mostrar todas las fotos/i }).first();
     if (await showAll.count()) {
       await showAll.click({ timeout: 10_000 });
@@ -215,6 +279,7 @@ async function extractListings(page) {
       precio_fijo,
       precio_oferta,
       imagenes: await cardImageUrls(source),
+      ultimas_resenas: [],
       url
     });
   }
@@ -224,9 +289,10 @@ async function extractListings(page) {
     while (nextListing < listings.length) {
       const index = nextListing++;
       const listing = listings[index];
-      console.log(`Extrayendo fotos de ${index + 1}/10...`);
+      console.log(`Extrayendo fotos y reseñas de ${index + 1}/10...`);
       const details = await listingDetails(page.context(), listing.url);
       if (details.imagenes.length) listing.imagenes = details.imagenes;
+      listing.ultimas_resenas = details.ultimas_resenas;
     }
   });
   await Promise.all(workers);
