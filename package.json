@@ -1,0 +1,13 @@
+{
+  "name": "airbnb-temuco-scraper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exporta los primeros 10 departamentos que muestra Airbnb para Temuco.",
+  "scripts": {
+    "scrape": "node scrape-airbnb-temuco.mjs",
+    "scrape:propios": "node scrape-deptos-propios.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.55.0"
+  }
+}
