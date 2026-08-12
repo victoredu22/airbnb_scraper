@@ -125,6 +125,29 @@ function priceMetrics(text) {
   };
 }
 
+async function roomLinkCount(page) {
+  return page.locator('a[href*="/rooms/"]').evaluateAll((links) => new Set(
+    links.map((link) => link.getAttribute('href')?.match(/\/rooms\/(\d+)/)?.[1]).filter(Boolean)
+  ).size).catch(() => 0);
+}
+
+async function waitForSearchResults(page) {
+  // La lista se hidrata después de domcontentloaded y puede requerir scroll
+  // para que Airbnb materialice todos los alojamientos del mapa.
+  await page.waitForFunction(() => document.querySelectorAll('body').length > 0, { timeout: 30_000 });
+  const started = Date.now();
+  let count = 0;
+  while (Date.now() - started < 90_000) {
+    count = await roomLinkCount(page);
+    if (count >= 10) return count;
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)).catch(() => undefined);
+    await page.waitForTimeout(1_500);
+    await page.evaluate(() => window.scrollTo(0, 0)).catch(() => undefined);
+    await page.waitForTimeout(1_000);
+  }
+  return roomLinkCount(page);
+}
+
 function normalizePhotoUrl(value) {
   const url = new URL(value, AIRBNB_ORIGIN);
   url.searchParams.set('im_w', '1200');
@@ -317,15 +340,15 @@ async function main() {
 
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-    await page.waitForFunction(() => {
-      const ids = [...document.querySelectorAll('a[href*="/rooms/"]')]
-        .map((link) => link.getAttribute('href')?.match(/\/rooms\/(\d+)/)?.[1])
-        .filter(Boolean);
-      return new Set(ids).size >= 10;
-    }, { timeout: 60_000 });
+    const availableResults = await waitForSearchResults(page);
     const listings = await extractListings(page);
     if (listings.length < 10) {
-      throw new Error(`Airbnb mostró solo ${listings.length} anuncios. Puede haber un desafío de acceso o cambios en la página.`);
+      const title = await page.title().catch(() => '');
+      const bodyPreview = (await page.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 400);
+      await page.screenshot({ path: resolve(outputDir, 'airbnb-temuco-diagnostico.png'), fullPage: false }).catch(() => undefined);
+      throw new Error(`Airbnb mostró ${listings.length} anuncios (se detectaron ${availableResults}). ` +
+        `Puede deberse a disponibilidad, carga incompleta o un desafío de acceso. ` +
+        `Título: ${title || '(sin título)'}. Texto: ${bodyPreview || '(vacío)'}`);
     }
     const metadata = {
       ciudad: 'Temuco, Chile',
