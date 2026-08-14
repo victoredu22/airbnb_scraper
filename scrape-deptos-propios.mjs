@@ -71,43 +71,19 @@ async function amenidades(page) {
 }
 
 async function ultimasResenas(page, limit = 3) {
-  const titles = page.locator('div[id^="review_"][id$="_title"]');
-  const count = await titles.count();
-  if (!count) return [];
-
-  // Airbnb carga el carrusel de reseñas al acercarse a esa sección. Expandimos
-  // los textos truncados para guardar el comentario completo cuando es posible.
-  await titles.first().scrollIntoViewIfNeeded().catch(() => undefined);
-  await page.waitForTimeout(500);
-  const total = Math.min(count, limit);
-  for (let index = 0; index < total; index += 1) {
-    const card = titles.nth(index).locator('xpath=../../../..');
-    const more = card.getByRole('button', { name: /^Mostrar más$/i }).first();
-    if (await more.count()) await more.click({ timeout: 3_000 }).catch(() => undefined);
-  }
-
+  const titles = page.locator('[role="listitem"] div[id^="review_"][id$="_title"]');
+  await titles.first().waitFor({ state: 'attached', timeout: 8_000 }).catch(() => undefined);
   return page.evaluate((maxReviews) => {
     const normalize = (value) => value.replace(/\s+/g, ' ').trim();
     const punctuation = new Set([',', '·']);
     const datePattern = /^(?:hace\s+.+|(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s+de\s+\d{4})$/i;
-    const titleNodes = [...document.querySelectorAll('div[id^="review_"][id$="_title"]')].slice(0, maxReviews);
+    const cards = [...document.querySelectorAll('[role="listitem"]')]
+      .filter((card) => card.querySelector('div[id^="review_"][id$="_title"]'))
+      .slice(0, maxReviews);
 
-    return titleNodes.map((titleNode) => {
+    return cards.map((card) => {
+      const titleNode = card.querySelector('div[id^="review_"][id$="_title"]');
       const heading = titleNode.querySelector('h3');
-      let card = titleNode;
-      // En la página pública actual, cuatro niveles sobre *_title contienen
-      // una sola reseña. El recorrido de respaldo tolera cambios menores de DOM.
-      for (let level = 0; level < 4 && card.parentElement; level += 1) card = card.parentElement;
-      if (card.querySelectorAll('h3').length !== 1 || !/Calificación:/i.test(card.innerText)) {
-        let candidate = titleNode;
-        for (let level = 0; level < 8 && candidate; level += 1, candidate = candidate.parentElement) {
-          if (candidate.querySelectorAll('h3').length === 1 && /Calificación:/i.test(candidate.innerText)) {
-            card = candidate;
-            if (candidate.innerText.split('\n').length > 8) break;
-          }
-        }
-      }
-
       const lines = card.innerText.split('\n').map(normalize).filter(Boolean);
       const ratingIndex = lines.findIndex((line) => /^Calificación:/i.test(line));
       const ratingMatch = lines[ratingIndex]?.match(/([\d.,]+)\s+estrellas?/i);
@@ -117,21 +93,22 @@ async function ultimasResenas(page, limit = 3) {
         !/^Mostrar (?:más|menos)$/i.test(line)
       ));
       const commentStart = contextIndex >= 0 ? contextIndex + 1 : Math.max(ratingIndex + 1, 0);
-      const comentario = lines.slice(commentStart)
+      const fallbackComment = lines.slice(commentStart)
         .filter((line) => !punctuation.has(line) && !/^Mostrar (?:más|menos)$/i.test(line))
         .join(' ');
-      const profile = card.querySelector('a[href*="/users/profile/"]')?.href ?? null;
+      const commentNode = [...card.querySelectorAll('div[style*="line-height"]')]
+        .find((node) => node.querySelector('span') && !node.querySelector('button'));
 
       return {
         nombre: heading ? normalize(heading.innerText) : null,
-        perfil_url: profile,
+        perfil_url: card.querySelector('a[href*="/users/profile/"]')?.href ?? null,
         calificacion: ratingMatch ? Number(ratingMatch[1].replace(',', '.')) : null,
         fecha: dateIndex >= 0 ? lines[dateIndex] : null,
         contexto_estadia: contextIndex >= 0 ? lines[contextIndex] : null,
-        comentario: comentario || null
+        comentario: normalize(commentNode?.textContent || fallbackComment) || null
       };
     });
-  }, total);
+  }, limit);
 }
 
 async function extraerDepartamento(page, departamento) {
