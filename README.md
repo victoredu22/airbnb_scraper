@@ -34,6 +34,8 @@ npm run scrape -- --checkin 2026-08-15 --headed
 
 Genera un JSON con los metadatos, ranking, URL, precio, las cinco reseñas públicas más recientes y los totales `total_imagenes`/`total_resenas` de cada anuncio cuando Airbnb los muestra. Las reseñas se leen únicamente desde los bloques `role="listitem"` ya presentes en la página del anuncio; no se abre el panel completo ni se pulsa “Mostrar más”.
 
+Los detalles se procesan de forma secuencial, con una pausa breve entre anuncios, para mantener una frecuencia de consulta baja.
+
 ## Límites
 
 - No intenta resolver CAPTCHA, bloqueos ni eludir controles de Airbnb; si aparece alguno, se guarda una captura de diagnóstico.

@@ -13,6 +13,7 @@ const TEMUCO_BOUNDS = {
   sw_lat: '-38.74203494841109',
   sw_lng: '-72.60345583669528'
 };
+const DETAIL_PAUSE_MS = 1_500;
 
 function usage(message) {
   if (message) console.error(`Error: ${message}\n`);
@@ -301,21 +302,20 @@ async function extractListings(page) {
     });
   }
 
-  let nextListing = 0;
-  const workers = Array.from({ length: Math.min(5, listings.length) }, async () => {
-    while (nextListing < listings.length) {
-      const index = nextListing++;
-      const listing = listings[index];
-      console.log(`[${index + 1}/${listings.length}] Abriendo ${listing.id_anuncio}: fotos y 3 reseñas...`);
-      const details = await listingDetails(page.context(), listing.url);
-      if (details.imagenes.length) listing.imagenes = details.imagenes;
-      listing.ultimas_resenas = details.ultimas_resenas;
-      listing.total_imagenes = listing.imagenes.length;
-      listing.total_resenas = listing.ultimas_resenas.length;
-      console.log(`[${index + 1}/${listings.length}] ${listing.id_anuncio}: ${listing.total_imagenes} fotos, ${listing.total_resenas} reseñas guardadas.`);
+  for (let index = 0; index < listings.length; index += 1) {
+    const listing = listings[index];
+    console.log(`[${index + 1}/${listings.length}] Abriendo ${listing.id_anuncio}: fotos y 5 reseñas...`);
+    const details = await listingDetails(page.context(), listing.url);
+    if (details.imagenes.length) listing.imagenes = details.imagenes;
+    listing.ultimas_resenas = details.ultimas_resenas;
+    listing.total_imagenes = listing.imagenes.length;
+    listing.total_resenas = listing.ultimas_resenas.length;
+    console.log(`[${index + 1}/${listings.length}] ${listing.id_anuncio}: ${listing.total_imagenes} fotos, ${listing.total_resenas} reseñas guardadas.`);
+    if (index < listings.length - 1) {
+      console.log(`Pausa de ${DETAIL_PAUSE_MS / 1000}s antes del siguiente anuncio...`);
+      await page.waitForTimeout(DETAIL_PAUSE_MS);
     }
-  });
-  await Promise.all(workers);
+  }
   return listings;
 }
 
