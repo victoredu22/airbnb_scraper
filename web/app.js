@@ -1,6 +1,5 @@
-const DEFAULT_DATA = '../salida/airbnb-temuco-2026-08-15-2026-08-17.json';
-const dataUrl = new URLSearchParams(location.search).get('json') || DEFAULT_DATA;
-const state = { data: null, listings: [], query: '', sort: 'rank', favorites: false, superhosts: false };
+const requestedData = new URLSearchParams(location.search).get('json');
+const state = { data: null, listings: [], datasets: [], selectedFile: null, query: '', sort: 'rank', favorites: false, superhosts: false };
 
 const $ = (selector) => document.querySelector(selector);
 const escapeHtml = (value = '') => String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
@@ -10,6 +9,19 @@ const formatDate = (value) => value ? new Intl.DateTimeFormat('es-CL', { dateSty
 const firstImage = (listing) => listing.imagenes?.[0]?.url || '';
 const stars = (rating) => `${'★'.repeat(Math.round(number(rating)))}${'☆'.repeat(Math.max(0, 5 - Math.round(number(rating))))}`;
 const reviewText = (listing) => listing.ultimas_resenas?.[0]?.comentario || 'Sin reseña visible en el bloque público.';
+
+function datasetPath(file) {
+  return `/salida/${encodeURIComponent(file)}`;
+}
+
+function renderDatasetList() {
+  const list = $('#dataset-list');
+  if (!state.datasets.length) {
+    list.innerHTML = '<div class="sidebar-loading">No hay JSON en salida/.</div>';
+    return;
+  }
+  list.innerHTML = state.datasets.map((dataset) => `<button class="dataset-button ${dataset.file === state.selectedFile ? 'active' : ''}" data-dataset="${escapeHtml(dataset.file)}" type="button"><span class="dataset-date">${escapeHtml(formatDate(dataset.checkin))} → ${escapeHtml(formatDate(dataset.checkout))}</span><span class="dataset-meta">${formatNumber(dataset.resultados)} anuncios · ${escapeHtml(dataset.file)}</span></button>`).join('');
+}
 
 function summary() {
   const results = state.data.resultados || [];
@@ -79,13 +91,30 @@ function openDetails(id) {
   $('#details').showModal();
 }
 
+async function loadDataset(source, file = null) {
+  const response = await fetch(source, { cache: 'no-store' });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  state.data = await response.json();
+  state.selectedFile = file;
+  state.listings = state.data.resultados || [];
+  summary();
+  render();
+  renderDatasetList();
+}
+
 async function load() {
   try {
-    const response = await fetch(dataUrl, { cache: 'no-store' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    state.data = await response.json();
-    state.listings = state.data.resultados || [];
-    summary(); render();
+    const indexResponse = await fetch('/api/datasets', { cache: 'no-store' });
+    if (!indexResponse.ok) throw new Error(`No se pudo leer el índice de JSON (HTTP ${indexResponse.status})`);
+    state.datasets = await indexResponse.json();
+    renderDatasetList();
+    if (requestedData) {
+      await loadDataset(requestedData, requestedData.split('/').pop());
+    } else if (state.datasets[0]) {
+      await loadDataset(datasetPath(state.datasets[0].file), state.datasets[0].file);
+    } else {
+      throw new Error('No hay archivos airbnb-temuco-*.json en salida/.');
+    }
   } catch (error) {
     $('#notice').textContent = 'No se pudo cargar el JSON.';
     $('#listings').innerHTML = `<div class="error">${escapeHtml(error.message)}<br><br>Ejecuta el servidor desde la carpeta del proyecto y abre <code>/web/</code>.</div>`;
@@ -97,6 +126,18 @@ $('#sort').addEventListener('change', (event) => { state.sort = event.target.val
 $('#favorites').addEventListener('change', (event) => { state.favorites = event.target.checked; render(); });
 $('#superhosts').addEventListener('change', (event) => { state.superhosts = event.target.checked; render(); });
 $('#listings').addEventListener('click', (event) => { const button = event.target.closest('[data-detail]'); if (button) openDetails(button.dataset.detail); });
+$('#dataset-list').addEventListener('click', async (event) => {
+  const button = event.target.closest('[data-dataset]');
+  if (!button || button.dataset.dataset === state.selectedFile) return;
+  try {
+    await loadDataset(datasetPath(button.dataset.dataset), button.dataset.dataset);
+    const url = new URL(location.href);
+    url.searchParams.set('json', button.dataset.dataset);
+    history.replaceState(null, '', url);
+  } catch (error) {
+    $('#notice').textContent = `No se pudo cargar ${button.dataset.dataset}: ${error.message}`;
+  }
+});
 $('#close-details').addEventListener('click', () => $('#details').close());
 $('#details').addEventListener('click', (event) => { if (event.target === $('#details')) $('#details').close(); });
 load();

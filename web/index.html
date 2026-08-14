@@ -12,7 +12,12 @@
       <div class="topbar-note">Ranking de alojamientos · datos del scraper</div>
     </header>
 
-    <main class="shell">
+    <main class="app-layout">
+      <aside class="dataset-sidebar" aria-label="Historial de búsquedas">
+        <div class="sidebar-heading"><p class="eyebrow">HISTORIAL</p><h2>Fechas</h2><p>Elige una captura para explorar sus anuncios.</p></div>
+        <div id="dataset-list" class="dataset-list" aria-live="polite"><div class="sidebar-loading">Cargando JSON…</div></div>
+      </aside>
+      <section class="shell content">
       <section class="hero">
         <div>
           <p class="eyebrow">AIRBNB · TEMUCO</p>
@@ -44,6 +49,7 @@
 
       <div id="notice" class="notice" role="status"></div>
       <section id="listings" class="listing-grid" aria-live="polite"></section>
+      </section>
     </main>
 
     <dialog id="details" class="details-dialog" aria-labelledby="details-title">

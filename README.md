@@ -59,4 +59,4 @@ Para explorar el último JSON en una interfaz con filtros, orden, fotos y reseñ
 npm run web
 ```
 
-Luego abre [http://localhost:8080/web/](http://localhost:8080/web/). La interfaz carga por defecto `salida/airbnb-temuco-2026-08-15-2026-08-17.json`; puedes cambiarlo con `?json=salida/otro-archivo.json`.
+Luego abre [http://127.0.0.1:8080/web/](http://127.0.0.1:8080/web/). La barra lateral detecta automáticamente todos los archivos `airbnb-temuco-*.json` que existan en `salida/` y los ordena por fecha de extracción; cada nueva ejecución aparecerá como una opción adicional.

@@ -19,6 +19,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .brand span { color: var(--coral); }
 .topbar-note { color: var(--muted); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
 .shell { width: min(1240px, 90vw); margin: 0 auto; }
+.app-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 2.5rem; width: min(1480px, 94vw); margin: 0 auto; }
+.content { width: auto; min-width: 0; }
+.dataset-sidebar { position: sticky; top: 96px; min-height: calc(100vh - 120px); padding: 2rem 0; border-right: 1px solid var(--line); }
+.sidebar-heading { padding-right: 1.5rem; }
+.sidebar-heading .eyebrow { margin-bottom: .65rem; }
+.sidebar-heading h2 { margin: 0; font: 500 2rem Georgia, serif; letter-spacing: -.04em; }
+.sidebar-heading p:last-child { color: var(--muted); font-size: .82rem; line-height: 1.45; }
+.dataset-list { display: grid; gap: .55rem; margin-top: 1.8rem; padding-right: 1.25rem; }
+.dataset-button { display: block; width: 100%; padding: .85rem .9rem; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+.dataset-button:hover { background: var(--white); border-color: var(--line); }
+.dataset-button.active { border-color: var(--mint-strong); background: var(--mint); }
+.dataset-date { display: block; font-weight: 800; font-size: .86rem; }
+.dataset-meta { display: block; margin-top: .25rem; color: var(--muted); font-size: .72rem; }
+.sidebar-loading { color: var(--muted); font-size: .78rem; }
 .hero { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 5.6rem 0 3.2rem; }
 .eyebrow { color: var(--coral); font-size: .72rem; font-weight: 800; letter-spacing: .18em; margin: 0 0 1rem; }
 h1 { font: 500 clamp(2.7rem, 7vw, 5.5rem)/.92 Georgia, serif; letter-spacing: -.06em; margin: 0; max-width: 720px; }
@@ -81,5 +95,6 @@ h1 { font: 500 clamp(2.7rem, 7vw, 5.5rem)/.92 Georgia, serif; letter-spacing: -.
 .fact strong { display: block; margin-top: .2rem; font-size: .98rem; }
 .empty, .error { grid-column: 1 / -1; padding: 2.5rem; border: 1px dashed var(--line); border-radius: 18px; background: var(--white); color: var(--muted); text-align: center; }
 .footer { padding: 2rem 5vw 3rem; color: var(--muted); font-size: .75rem; text-align: center; }
-@media (max-width: 900px) { .listing-grid { grid-template-columns: repeat(2, 1fr); } .summary { grid-template-columns: repeat(2, 1fr); } .detail-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1050px) { .app-layout { grid-template-columns: 190px minmax(0, 1fr); gap: 1.5rem; } .listing-grid { grid-template-columns: repeat(2, 1fr); } .summary { grid-template-columns: repeat(2, 1fr); } .detail-grid { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .app-layout { display: block; width: 90vw; } .dataset-sidebar { position: static; min-height: auto; padding: 1.5rem 0 0; border-right: 0; } .dataset-list { display: flex; overflow-x: auto; padding: 0 0 .5rem; } .dataset-button { min-width: 175px; border-color: var(--line); background: var(--white); } .content { width: 100%; } }
 @media (max-width: 620px) { .topbar-note { display: none; } .hero { padding-top: 3.5rem; } .hero-mark { width: 78px; height: 78px; } .hero-mark span { font-size: 2.4rem; } .toolbar { align-items: stretch; flex-wrap: wrap; } .searchbox { flex-basis: 100%; } .listing-grid { grid-template-columns: 1fr; } .summary { grid-template-columns: 1fr 1fr; } .gallery { grid-auto-rows: 90px; } }

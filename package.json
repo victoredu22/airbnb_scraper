@@ -6,7 +6,7 @@
   "scripts": {
     "scrape": "node scrape-airbnb-temuco.mjs",
     "scrape:propios": "node scrape-deptos-propios.mjs",
-    "web": "python3 -m http.server 8080"
+    "web": "node web/server.mjs"
   },
   "dependencies": {
     "playwright": "^1.55.0"
