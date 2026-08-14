@@ -70,7 +70,7 @@ async function amenidades(page) {
   return result;
 }
 
-async function ultimasResenas(page, limit = 3) {
+async function ultimasResenas(page, limit = 5) {
   const titles = page.locator('[role="listitem"] div[id^="review_"][id$="_title"]');
   await titles.first().waitFor({ state: 'attached', timeout: 8_000 }).catch(() => undefined);
   return page.evaluate((maxReviews) => {
