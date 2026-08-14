@@ -14,10 +14,11 @@
 
     <main class="app-layout">
       <aside class="dataset-sidebar" aria-label="Historial de búsquedas">
-        <div class="sidebar-heading"><p class="eyebrow">HISTORIAL</p><h2>Fechas</h2><p>Elige una captura para explorar sus anuncios.</p></div>
-        <div id="dataset-list" class="dataset-list" aria-live="polite"><div class="sidebar-loading">Cargando JSON…</div></div>
+        <div class="sidebar-heading"><p class="eyebrow">HISTORIAL</p><button id="dates-toggle" class="dates-toggle" type="button" aria-expanded="true" aria-controls="dataset-panel"><span>Fechas</span><span class="toggle-icon" aria-hidden="true">⌃</span></button><p>Elige una captura para explorar sus anuncios.</p></div>
+        <div id="dataset-panel"><div id="dataset-list" class="dataset-list" aria-live="polite"><div class="sidebar-loading">Cargando JSON…</div></div></div>
       </aside>
       <section class="shell content">
+      <section class="page-heading"><p class="eyebrow">AIRBNB · TEMUCO</p><h1>Alojamientos en Temuco</h1><p>Compara las capturas de búsqueda por fecha, con fotos y reseñas públicas recientes.</p></section>
       <section id="summary" class="summary" aria-live="polite"></section>
 
       <section class="toolbar" aria-label="Filtros">

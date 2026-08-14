@@ -126,6 +126,11 @@ $('#sort').addEventListener('change', (event) => { state.sort = event.target.val
 $('#favorites').addEventListener('change', (event) => { state.favorites = event.target.checked; render(); });
 $('#superhosts').addEventListener('change', (event) => { state.superhosts = event.target.checked; render(); });
 $('#listings').addEventListener('click', (event) => { const button = event.target.closest('[data-detail]'); if (button) openDetails(button.dataset.detail); });
+$('#dates-toggle').addEventListener('click', () => {
+  const sidebar = document.querySelector('.dataset-sidebar');
+  const collapsed = sidebar.classList.toggle('is-collapsed');
+  $('#dates-toggle').setAttribute('aria-expanded', String(!collapsed));
+});
 $('#dataset-list').addEventListener('click', async (event) => {
   const button = event.target.closest('[data-dataset]');
   if (!button || button.dataset.dataset === state.selectedFile) return;

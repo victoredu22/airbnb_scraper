@@ -24,8 +24,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .dataset-sidebar { position: sticky; top: 96px; min-height: calc(100vh - 120px); padding: 2rem 0; border-right: 1px solid var(--line); }
 .sidebar-heading { padding-right: 1.5rem; }
 .sidebar-heading .eyebrow { margin-bottom: .65rem; }
-.sidebar-heading h2 { margin: 0; font: 500 2rem Georgia, serif; letter-spacing: -.04em; }
+.dates-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink); font: 500 2rem Georgia, serif; letter-spacing: -.04em; text-align: left; cursor: pointer; }
+.toggle-icon { color: var(--coral); font: 700 1.2rem system-ui, sans-serif; transition: transform .2s ease; }
 .sidebar-heading p:last-child { color: var(--muted); font-size: .82rem; line-height: 1.45; }
+.dataset-sidebar.is-collapsed .toggle-icon { transform: rotate(180deg); }
+.dataset-sidebar.is-collapsed .sidebar-heading p:last-child { display: none; }
+.dataset-sidebar.is-collapsed #dataset-panel { display: none; }
 .dataset-list { display: grid; gap: .55rem; margin-top: 1.8rem; padding-right: 1.25rem; }
 .dataset-button { display: block; width: 100%; padding: .85rem .9rem; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
 .dataset-button:hover { background: var(--white); border-color: var(--line); }
@@ -39,6 +43,9 @@ h1 { font: 500 clamp(2.7rem, 7vw, 5.5rem)/.92 Georgia, serif; letter-spacing: -.
 .lede { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin: 1.5rem 0 0; max-width: 650px; }
 .hero-mark { display: grid; width: 130px; height: 130px; flex: 0 0 auto; place-items: center; border-radius: 50% 50% 12% 50%; background: var(--mint); transform: rotate(10deg); }
 .hero-mark span { color: var(--coral); font-size: 4rem; transform: rotate(-10deg); }
+.page-heading { padding: 3.2rem 0 2.2rem; }
+.page-heading h1 { font: 500 clamp(2.2rem, 5vw, 4.5rem)/.95 Georgia, serif; letter-spacing: -.06em; margin: 0; }
+.page-heading p:last-child { max-width: 600px; margin: 1rem 0 0; color: var(--muted); line-height: 1.55; }
 .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-bottom: 2.1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--line); box-shadow: var(--shadow); }
 .stat { background: var(--white); padding: 1.3rem 1.5rem; }
 .stat-label { color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
