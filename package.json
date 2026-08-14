@@ -5,7 +5,8 @@
   "description": "Exporta los primeros 10 departamentos que muestra Airbnb para Temuco.",
   "scripts": {
     "scrape": "node scrape-airbnb-temuco.mjs",
-    "scrape:propios": "node scrape-deptos-propios.mjs"
+    "scrape:propios": "node scrape-deptos-propios.mjs",
+    "web": "python3 -m http.server 8080"
   },
   "dependencies": {
     "playwright": "^1.55.0"

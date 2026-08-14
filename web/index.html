@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Temuco stays · Ranking local</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./">Temuco<span>stays</span></a>
+      <div class="topbar-note">Ranking de alojamientos · datos del scraper</div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">AIRBNB · TEMUCO</p>
+          <h1>Encuentra tu próximo lugar.</h1>
+          <p class="lede">Una lectura rápida de los alojamientos que aparecen primero en la búsqueda, con sus fotos y reseñas públicas recientes.</p>
+        </div>
+        <div class="hero-mark" aria-hidden="true"><span>✦</span></div>
+      </section>
+
+      <section id="summary" class="summary" aria-live="polite"></section>
+
+      <section class="toolbar" aria-label="Filtros">
+        <label class="searchbox">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Buscar por nombre, ID o reseña…" autocomplete="off">
+        </label>
+        <label class="selectbox">
+          <span>Ordenar</span>
+          <select id="sort">
+            <option value="rank">Orden de Airbnb</option>
+            <option value="rating">Mejor calificación</option>
+            <option value="price">Precio más bajo</option>
+            <option value="photos">Más fotos</option>
+          </select>
+        </label>
+        <label class="check"><input id="favorites" type="checkbox"><span>Favoritos</span></label>
+        <label class="check"><input id="superhosts" type="checkbox"><span>Superanfitriones</span></label>
+      </section>
+
+      <div id="notice" class="notice" role="status"></div>
+      <section id="listings" class="listing-grid" aria-live="polite"></section>
+    </main>
+
+    <dialog id="details" class="details-dialog" aria-labelledby="details-title">
+      <button id="close-details" class="close-button" type="button" aria-label="Cerrar">×</button>
+      <div id="details-content"></div>
+    </dialog>
+
+    <footer class="footer">Fuente: consulta pública de Airbnb · ranking según orden de aparición · <span id="updated"></span></footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

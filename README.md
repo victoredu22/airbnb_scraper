@@ -50,3 +50,13 @@ npm run scrape:propios
 ```
 
 Genera `salida/airbnb-deptos-propios.json`, con título, URL, capacidad, dormitorios, camas, baños, descripción, las cinco reseñas públicas más recientes (`ultimas_resenas`), `total_resenas` y servicios que Airbnb muestre públicamente.
+
+## Vista web local
+
+Para explorar el último JSON en una interfaz con filtros, orden, fotos y reseñas:
+
+```bash
+npm run web
+```
+
+Luego abre [http://localhost:8080/web/](http://localhost:8080/web/). La interfaz carga por defecto `salida/airbnb-temuco-2026-08-15-2026-08-17.json`; puedes cambiarlo con `?json=salida/otro-archivo.json`.
