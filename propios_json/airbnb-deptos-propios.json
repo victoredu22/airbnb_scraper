@@ -1,0 +1,347 @@
+{
+  "obtenido_en_utc": "2026-08-28T22:00:47.660Z",
+  "departamentos": [
+    {
+      "nombre_referencia": "depto-huellas-5",
+      "id_anuncio": "1466957756186656359",
+      "titulo": "2 dorm equipado en centro Temuco + WiFi",
+      "url": "https://www.airbnb.cl/rooms/1466957756186656359",
+      "ubicacion": null,
+      "huespedes": 3,
+      "dormitorios": 1,
+      "camas": 1,
+      "banos": 1,
+      "descripcion": null,
+      "ultimas_resenas": [
+        {
+          "nombre": "Rosana",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1487566826009248666",
+          "calificacion": 4,
+          "fecha": "julio de 2026",
+          "contexto_estadia": "Con niños",
+          "comentario": "El horario de ingreso fue flexible, lo que permitió llegar mucho más temprano y poder estar cómodos. Solo tuvimos inconvenientes con la calefacción, no funcionó, pero Jorge buscó alguien que se acerque y lo solucione."
+        },
+        {
+          "nombre": "Irina",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1547055413417623166",
+          "calificacion": 5,
+          "fecha": "mayo de 2026",
+          "contexto_estadia": "Estadía de más de una semana",
+          "comentario": "Bastante cómodo para una estadía larga, ya que ofrecen lavarropas y aire acondicionado. La cama súper cómoda y la cocina equipada con lo suficiente.Quizás mejoraría la iluminación del patio y la entrada durante la noche, pero, fuera de eso, el lugar excelente y los chicos muy buenos anfitriones."
+        },
+        {
+          "nombre": "Braian",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1528277834817410624",
+          "calificacion": 5,
+          "fecha": "abril de 2026",
+          "contexto_estadia": "Estadía de más de una semana",
+          "comentario": "Departamento muy cómodo y seguro el lugar"
+        },
+        {
+          "nombre": "Yenifer",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1548840992653210255",
+          "calificacion": 5,
+          "fecha": "enero de 2026",
+          "contexto_estadia": "Estadía de alrededor de una semana",
+          "comentario": "Muy buen lugar para hospedarse en Temuco, Jorge siempre atento a nuestras solicitudes! Muy ordenado, el espacio adecuado para dos personas y cercano al centro de Temuco, locomoción y supermercados. Estamos seguros de volver al mismo lugar en un futuro!"
+        },
+        {
+          "nombre": "Nicolás Federico",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1592446043942473280",
+          "calificacion": 5,
+          "fecha": "enero de 2026",
+          "contexto_estadia": "Estadía de varias noches",
+          "comentario": "La estadía fue muy acojedora, lugar cómodo y limpio, Jorge es muy atento, nos ayudó con cosas extras para nuestra comodidad, muy amablel de su parte."
+        }
+      ],
+      "servicios": [],
+      "total_imagenes": 0,
+      "total_resenas": 5
+    },
+    {
+      "nombre_referencia": "depto-huellas-6",
+      "id_anuncio": "1553183591538875456",
+      "titulo": "Departamento privado. wfi + Estacionamiento",
+      "url": "https://www.airbnb.cl/rooms/1553183591538875456",
+      "ubicacion": null,
+      "huespedes": 2,
+      "dormitorios": 1,
+      "camas": 1,
+      "banos": 1,
+      "descripcion": null,
+      "ultimas_resenas": [
+        {
+          "nombre": "Fer",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1563390109029096685",
+          "calificacion": 4,
+          "fecha": "Hace 1 semana",
+          "contexto_estadia": "Estadía de varias noches",
+          "comentario": "Me gustó la ubicación ya q al bajarnos del bus en santa isabel llegue facil caminando y al sgte dia pude ir caminando a otro terminal que tenia que tomar, podía salir a la hora q yo quisiera sin tener q depender de alguien, lo que me incomodó fue el depa de al lado no se a q hora llegaron pero hablaban muy fuerte y a rato ponían música pero me puse tapones y me olvide, el dia de abandonar el depa me enrede no sabia como abrir y dejar cerrado el portón sin la llave no entendí y el uber me estaba esperando y demoré, hubo poca comunicación pero si existe otra instancia de quedarme ahi aprenderé mejor y será mas facil. Tmbn contar q si son oído de zorsal van a escuchar a los de al lado o los del corredor pq son escaleras de fierro, el baño tenia una manchas esperamos que sean de jabón de todoas maneras habia cloro desinfectante con el que limpiamos y paso piola, si van a sacar agua dejar corriendo pq al principio salió turbia pero nada q no se pueda arreglar, es simple, lo recomiendo:)"
+        },
+        {
+          "nombre": "Álvaro Antonio",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1505512268725885781",
+          "calificacion": 4,
+          "fecha": "julio de 2026",
+          "contexto_estadia": "Estadía de alrededor de una semana",
+          "comentario": "Estadía muy amigable"
+        },
+        {
+          "nombre": "Fany",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1480043418875541669",
+          "calificacion": 5,
+          "fecha": "julio de 2026",
+          "contexto_estadia": "Estadía de una noche",
+          "comentario": "Departamento muy cómodo y acogedor. Anfitrión muy amable Muchas gracias!!"
+        },
+        {
+          "nombre": "Alejandra",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1692250508032690776",
+          "calificacion": 5,
+          "fecha": "junio de 2026",
+          "contexto_estadia": "Estadía de una noche",
+          "comentario": "Excelente lugar, cumple con todo lo que ofrece. El anfitrión muy amable y siempre dispuesto a hacer la estadía mucho más agradable"
+        },
+        {
+          "nombre": "Emanuel",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1653708150449957478",
+          "calificacion": 5,
+          "fecha": "abril de 2026",
+          "contexto_estadia": "Estadía de varias noches",
+          "comentario": "la verdad nos encanto el lugar estaba muy cerca de todo, literalmente a 2 cuadras, me respondieron rapidísimo todas las dudas, la cama muchos dicen que era dura y la verdad es que si y fue algo hermoso se me fueron todos los dolores y dormimos increíble."
+        }
+      ],
+      "servicios": [],
+      "total_imagenes": 0,
+      "total_resenas": 5
+    },
+    {
+      "nombre_referencia": "depto-huellas-4",
+      "id_anuncio": "1600295695417664933",
+      "titulo": "Depto. 2 dorm privado + parking gratis",
+      "url": "https://www.airbnb.cl/rooms/1600295695417664933",
+      "ubicacion": null,
+      "huespedes": 3,
+      "dormitorios": 2,
+      "camas": 2,
+      "banos": 1,
+      "descripcion": null,
+      "ultimas_resenas": [
+        {
+          "nombre": "Majo",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1481167623030603737",
+          "calificacion": 4,
+          "fecha": "julio de 2026",
+          "contexto_estadia": "Estadía de alrededor de una semana",
+          "comentario": "Bastante cómodo, el wifi y el agua caliente nunca tuvo problemas. El único problema es que estaba sucio, como si no hubieran barrido."
+        },
+        {
+          "nombre": "Vanessa",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1505594898726933315",
+          "calificacion": 5,
+          "fecha": "julio de 2026",
+          "contexto_estadia": "Estadía de alrededor de una semana",
+          "comentario": "Excelente costo-beneficio. La ubicación es muy buena. Está en un lugar tranquilo, y pudimos caminar hasta el centro y hasta la Universidad Católica de Temuco. El anfitrión responde a los mensajes con mucha rapidez. El único punto a mejorar es que la cocina tenía pocos utensilios.En general, no hay nada de lo que quejarse. El anfitrión proporcionó mantas cálidas, almohadas y toallas. También hay un calentador en la sala de estar, y el agua de los lavabos y de la ducha está caliente. También nos sentimos seguros en las instalaciones y en la zona. Las casas vecinas son tranquilas.¡Lo recomiendo encarecidamente!"
+        },
+        {
+          "nombre": "Fabricio",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1630061719177369081",
+          "calificacion": 4,
+          "fecha": "marzo de 2026",
+          "contexto_estadia": "Estadía de varias noches",
+          "comentario": "Buen lugar para quedarse, tal cual las imágenes, lo único que no había forma de ponerle llave al depto desde fuera."
+        },
+        {
+          "nombre": "Carlos",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1473362782030572574",
+          "calificacion": 5,
+          "fecha": "febrero de 2026",
+          "contexto_estadia": "Estadía de una noche",
+          "comentario": "Todo bien!"
+        },
+        {
+          "nombre": "Mauricio",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1484231130865697789",
+          "calificacion": 5,
+          "fecha": "febrero de 2026",
+          "contexto_estadia": "Estadía de varias noches",
+          "comentario": "Le escribí, porque no tenía donde quedar y me respondió al tiro… muy tranquilo y seguro, todo limpio y ordenado"
+        }
+      ],
+      "servicios": [],
+      "total_imagenes": 0,
+      "total_resenas": 5
+    },
+    {
+      "nombre_referencia": "depto-huellas-3",
+      "id_anuncio": "1466957756186656359",
+      "titulo": "2 dorm equipado en centro Temuco + WiFi",
+      "url": "https://www.airbnb.cl/rooms/1466957756186656359",
+      "ubicacion": null,
+      "huespedes": 3,
+      "dormitorios": 1,
+      "camas": 1,
+      "banos": 1,
+      "descripcion": null,
+      "ultimas_resenas": [
+        {
+          "nombre": "Rosana",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1487566826009248666",
+          "calificacion": 4,
+          "fecha": "julio de 2026",
+          "contexto_estadia": "Con niños",
+          "comentario": "El horario de ingreso fue flexible, lo que permitió llegar mucho más temprano y poder estar cómodos. Solo tuvimos inconvenientes con la calefacción, no funcionó, pero Jorge buscó alguien que se acerque y lo solucione."
+        },
+        {
+          "nombre": "Irina",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1547055413417623166",
+          "calificacion": 5,
+          "fecha": "mayo de 2026",
+          "contexto_estadia": "Estadía de más de una semana",
+          "comentario": "Bastante cómodo para una estadía larga, ya que ofrecen lavarropas y aire acondicionado. La cama súper cómoda y la cocina equipada con lo suficiente.Quizás mejoraría la iluminación del patio y la entrada durante la noche, pero, fuera de eso, el lugar excelente y los chicos muy buenos anfitriones."
+        },
+        {
+          "nombre": "Braian",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1528277834817410624",
+          "calificacion": 5,
+          "fecha": "abril de 2026",
+          "contexto_estadia": "Estadía de más de una semana",
+          "comentario": "Departamento muy cómodo y seguro el lugar"
+        },
+        {
+          "nombre": "Yenifer",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1548840992653210255",
+          "calificacion": 5,
+          "fecha": "enero de 2026",
+          "contexto_estadia": "Estadía de alrededor de una semana",
+          "comentario": "Muy buen lugar para hospedarse en Temuco, Jorge siempre atento a nuestras solicitudes! Muy ordenado, el espacio adecuado para dos personas y cercano al centro de Temuco, locomoción y supermercados. Estamos seguros de volver al mismo lugar en un futuro!"
+        },
+        {
+          "nombre": "Nicolás Federico",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1592446043942473280",
+          "calificacion": 5,
+          "fecha": "enero de 2026",
+          "contexto_estadia": "Estadía de varias noches",
+          "comentario": "La estadía fue muy acojedora, lugar cómodo y limpio, Jorge es muy atento, nos ayudó con cosas extras para nuestra comodidad, muy amablel de su parte."
+        }
+      ],
+      "servicios": [],
+      "total_imagenes": 0,
+      "total_resenas": 5
+    },
+    {
+      "nombre_referencia": "depto-huellas-1",
+      "id_anuncio": "1520689019533149861",
+      "titulo": "Depto. completo 2 dorm - Centro",
+      "url": "https://www.airbnb.cl/rooms/1520689019533149861",
+      "ubicacion": null,
+      "huespedes": 3,
+      "dormitorios": 2,
+      "camas": 3,
+      "banos": 1,
+      "descripcion": null,
+      "ultimas_resenas": [
+        {
+          "nombre": "Pedro",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1490377812547042902",
+          "calificacion": 5,
+          "fecha": "julio de 2026",
+          "contexto_estadia": "Con niños",
+          "comentario": "buen lugar"
+        },
+        {
+          "nombre": "Luis",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1480502040647101568",
+          "calificacion": 5,
+          "fecha": "junio de 2026",
+          "contexto_estadia": "Estadía de varias noches",
+          "comentario": "todo tal cual se publica, tranquilo y bien equipado"
+        },
+        {
+          "nombre": "Nicolás",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1693716876253234610",
+          "calificacion": 5,
+          "fecha": "junio de 2026",
+          "contexto_estadia": "Estadía de una noche",
+          "comentario": "Lugar tranquilo, responde rápido"
+        },
+        {
+          "nombre": "Cieran",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1489622504402015315",
+          "calificacion": 4,
+          "fecha": "junio de 2026",
+          "contexto_estadia": "Estadía de una noche",
+          "comentario": "Bonito espacio privado y limpio en el centro para usarlo como base para aventuras por Temuco.En un hospedaje típico faltaban mantas, pero el anfitrión se ofreció a proporcionar más si las necesitábamos.No había nada adicional para hacer que nuestra estadía fuera única, pero en general no había nada de qué quejarse"
+        },
+        {
+          "nombre": "Manuel",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1694570998736670222",
+          "calificacion": 5,
+          "fecha": "mayo de 2026",
+          "contexto_estadia": "Estadía de una noche",
+          "comentario": "Estuvo bien"
+        }
+      ],
+      "servicios": [],
+      "total_imagenes": 0,
+      "total_resenas": 5
+    },
+    {
+      "nombre_referencia": "depto-huellas-5-alias",
+      "id_anuncio": "1485592448915171702",
+      "titulo": "Departamento privado céntrico parking gratis",
+      "url": "https://www.airbnb.cl/rooms/1485592448915171702",
+      "ubicacion": null,
+      "huespedes": 2,
+      "dormitorios": 1,
+      "camas": 1,
+      "banos": 1,
+      "descripcion": null,
+      "ultimas_resenas": [
+        {
+          "nombre": "María Graciela",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1481911606281789531",
+          "calificacion": 4,
+          "fecha": "julio de 2026",
+          "contexto_estadia": "Estadía de una noche",
+          "comentario": "Alojamiento muy cómodo, equipado con lo necesario, y Jorge siemore entregó instrucciones claras."
+        },
+        {
+          "nombre": "Sofía Julieta",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1575722808350363304",
+          "calificacion": 5,
+          "fecha": "febrero de 2026",
+          "contexto_estadia": "Estadía de alrededor de una semana",
+          "comentario": "Excelente departamento, muy cómodo y luminoso. Está bien ubicado con todo lo necesario para una estadía agradable. El espacio es funcional, limpio y acogedor. Ideal tanto para viajes cortos como para estancias más largas. Muy recomendable"
+        },
+        {
+          "nombre": "Claudia Elizabeth",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1568685301643960918",
+          "calificacion": 4,
+          "fecha": "febrero de 2026",
+          "contexto_estadia": "Estadía de varias noches",
+          "comentario": "Departamento limpio y céntrico."
+        },
+        {
+          "nombre": "Ingrid",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1485881475952216142",
+          "calificacion": 5,
+          "fecha": "enero de 2026",
+          "contexto_estadia": "Estadía de varias noches",
+          "comentario": "Ubicación 10 de 10, excelente comunicación con Jorge, muy amable al momento de resolver dudas. Nos gustó la cercanía que tiene el lugar con el centro, cementerio y etc. Recomendable totalmente."
+        },
+        {
+          "nombre": "Benjamin",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1497865002359647032",
+          "calificacion": 5,
+          "fecha": "enero de 2026",
+          "contexto_estadia": "Estadía de una noche",
+          "comentario": "muy bueno el departamento cumplió con todo lo qué se dijoLe pase a romper un vaso de vidrio, no llegué a pagarlo porque no tenía señal pero igual siempre amable Jorge."
+        }
+      ],
+      "servicios": [],
+      "total_imagenes": 0,
+      "total_resenas": 5
+    }
+  ]
+}
