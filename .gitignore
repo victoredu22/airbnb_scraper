@@ -2,4 +2,5 @@ node_modules/
 .DS_Store
 
 # Scraper output is generated locally and can vary by session and date.
-datos_json/
+busqueda_json/
+propios_json/

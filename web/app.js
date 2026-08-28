@@ -1,26 +1,59 @@
 const requestedData = new URLSearchParams(location.search).get('json');
-const state = { data: null, listings: [], datasets: [], selectedFile: null, query: '', sort: 'rank', favorites: false, superhosts: false };
+const requestedCollection = new URLSearchParams(location.search).get('collection');
+const state = { data: null, listings: [], datasets: [], selectedFile: null, collection: 'airbnb', query: '', sort: 'rank', favorites: false, superhosts: false };
 
 const $ = (selector) => document.querySelector(selector);
 const escapeHtml = (value = '') => String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
 const number = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
 const formatNumber = (value) => new Intl.NumberFormat('es-CL').format(number(value));
 const formatDate = (value) => value ? new Intl.DateTimeFormat('es-CL', { dateStyle: 'medium' }).format(new Date(`${value}T12:00:00`)) : '—';
+function formatStayDates(checkin, checkout) {
+  if (!checkin || !checkout) return '';
+  const start = new Date(`${checkin}T12:00:00`);
+  const end = new Date(`${checkout}T12:00:00`);
+  const month = new Intl.DateTimeFormat('es-CL', { month: 'long' });
+  const weekday = new Intl.DateTimeFormat('es-CL', { weekday: 'long' });
+  const weekdayRange = start.getTime() === end.getTime()
+    ? weekday.format(start)
+    : `${weekday.format(start)} a ${weekday.format(end)}`;
+  if (start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth()) {
+    return `${weekdayRange} · ${start.getDate()}–${end.getDate()} de ${month.format(start)}`;
+  }
+  const dayMonth = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'long' });
+  return `${weekdayRange} · ${dayMonth.format(start)} → ${dayMonth.format(end)}`;
+}
 const firstImage = (listing) => listing.imagenes?.[0]?.url || '';
 const stars = (rating) => `${'★'.repeat(Math.round(number(rating)))}${'☆'.repeat(Math.max(0, 5 - Math.round(number(rating))))}`;
 const reviewText = (listing) => listing.ultimas_resenas?.[0]?.comentario || 'Sin reseña visible en el bloque público.';
 
 function datasetPath(file) {
-  return `/datos_json/${encodeURIComponent(file)}`;
+  return `/busqueda_json/${encodeURIComponent(file)}`;
 }
 
-function renderDatasetList() {
-  const list = $('#dataset-list');
+function renderDatasetFilter() {
+  const filter = $('#dataset-filter');
   if (!state.datasets.length) {
-    list.innerHTML = '<div class="sidebar-loading">No hay JSON en datos_json/.</div>';
+    filter.innerHTML = '<option value="">No hay fechas cargadas</option>';
+    filter.disabled = true;
     return;
   }
-  list.innerHTML = state.datasets.map((dataset) => `<button class="dataset-button ${dataset.file === state.selectedFile ? 'active' : ''}" data-dataset="${escapeHtml(dataset.file)}" type="button"><span class="dataset-date">${escapeHtml(formatDate(dataset.checkin))} → ${escapeHtml(formatDate(dataset.checkout))}</span><span class="dataset-meta">${formatNumber(dataset.resultados)} anuncios · ${escapeHtml(dataset.file)}</span></button>`).join('');
+  filter.disabled = false;
+  filter.innerHTML = state.datasets.map((dataset) => `<option value="${escapeHtml(dataset.file)}" ${dataset.file === state.selectedFile ? 'selected' : ''}>${escapeHtml(formatDate(dataset.checkin))} → ${escapeHtml(formatDate(dataset.checkout))}</option>`).join('');
+}
+
+function renderCollection() {
+  const isOwn = state.collection === 'own';
+  document.querySelectorAll('[data-collection]').forEach((button) => {
+    const active = button.dataset.collection === state.collection;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  $('.toolbar').classList.toggle('is-own', isOwn);
+  $('#collection-label').textContent = isOwn ? 'DEPARTAMENTOS PROPIOS · TEMUCO' : 'AIRBNB · TEMUCO';
+  $('#page-title').textContent = isOwn ? 'Mis departamentos' : 'Alojamientos en Temuco';
+  $('#page-description').textContent = isOwn
+    ? 'Revisa la información pública y las reseñas recientes de tus departamentos.'
+    : 'Compara las capturas de búsqueda por fecha, con fotos y reseñas públicas recientes.';
 }
 
 function summary() {
@@ -59,6 +92,7 @@ function card(listing) {
   const badges = [listing.es_superanfitrion && 'Superanfitrión', listing.es_favorito_entre_huespedes && 'Favorito entre huéspedes'].filter(Boolean);
   const photos = number(listing.total_imagenes, listing.imagenes?.length || 0);
   const reviews = number(listing.total_resenas, listing.ultimas_resenas?.length || 0);
+  const price = listing.precio_por_noche || listing.precio_oferta || listing.precio_fijo;
   return `<article class="card">
     <div class="card-media">${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(listing.titulo || 'Alojamiento')}" loading="lazy">` : '<div class="empty">Sin imagen</div>'}
       <span class="rank">${escapeHtml(listing.rank_airbnb)}</span><span class="photo-count">▧ ${formatNumber(photos)} fotos</span>
@@ -66,7 +100,7 @@ function card(listing) {
     </div>
     <div class="card-body"><h2 class="card-title">${escapeHtml(listing.titulo || 'Alojamiento sin título')}</h2>
       <div class="card-meta"><span class="rating">${stars(listing.nota_resena)} <b>${number(listing.nota_resena).toFixed(2)}</b></span><span>${formatNumber(listing.cantidad_resenas)} reseñas</span></div>
-      <div class="price">${escapeHtml(listing.precio_oferta || listing.precio_fijo || 'Precio no disponible')}${listing.precio_oferta && listing.precio_fijo ? `<s>${escapeHtml(listing.precio_fijo)}</s>` : ''}</div>
+      <div class="price">${escapeHtml(price || 'Precio no disponible')}${listing.precio_por_noche ? '<span class="price-unit"> por noche</span>' : ''}${listing.precio_oferta && listing.precio_fijo ? `<s>${escapeHtml(listing.precio_fijo)}</s>` : ''}</div>
       <p class="card-review">“${escapeHtml(reviewText(listing))}”</p>
       <div class="card-actions"><button class="detail-button" data-detail="${escapeHtml(listing.id_anuncio)}">Ver detalle · ${reviews} reseñas</button><a class="external-link" href="${escapeHtml(listing.url)}" target="_blank" rel="noreferrer">Abrir ↗</a></div>
     </div>
@@ -75,7 +109,8 @@ function card(listing) {
 
 function render() {
   const results = sortedListings();
-  $('#notice').textContent = `${results.length} de ${state.listings.length} anuncios · ${state.data.ciudad || 'Temuco'}`;
+  const selectedDates = formatStayDates(state.data.checkin, state.data.checkout);
+  $('#notice').textContent = [`${results.length} de ${state.listings.length} anuncios`, selectedDates, state.data.ciudad || 'Temuco'].filter(Boolean).join(' · ');
   $('#listings').innerHTML = results.length ? results.map(card).join('') : '<div class="empty">No hay anuncios que coincidan con esos filtros.</div>';
 }
 
@@ -84,8 +119,10 @@ function openDetails(id) {
   if (!listing) return;
   const images = listing.imagenes || [];
   const reviews = listing.ultimas_resenas || [];
-  $('#details-content').innerHTML = `<div class="detail-wrap"><div class="detail-head"><p class="eyebrow">RANKING #${escapeHtml(listing.rank_airbnb)}</p><h2 id="details-title">${escapeHtml(listing.titulo || 'Alojamiento sin título')}</h2><p class="detail-sub">${stars(listing.nota_resena)} ${number(listing.nota_resena).toFixed(2)} · ${formatNumber(listing.cantidad_resenas)} reseñas históricas · ${escapeHtml(listing.precio_oferta || listing.precio_fijo || 'Precio no disponible')}</p></div>
-    <div class="gallery">${images.slice(0, 5).map((image) => `<img src="${escapeHtml(image.url)}" alt="Foto de ${escapeHtml(listing.titulo || 'alojamiento')}" loading="lazy">`).join('') || '<div class="empty">Sin fotos disponibles</div>'}</div>
+  const price = listing.precio_por_noche || listing.precio_oferta || listing.precio_fijo;
+  const priceText = price ? `${price}${listing.precio_por_noche ? ' por noche' : ''}` : 'Precio no disponible';
+  $('#details-content').innerHTML = `<div class="detail-wrap"><div class="detail-head"><p class="eyebrow">RANKING #${escapeHtml(listing.rank_airbnb)}</p><h2 id="details-title">${escapeHtml(listing.titulo || 'Alojamiento sin título')}</h2><p class="detail-sub">${stars(listing.nota_resena)} ${number(listing.nota_resena).toFixed(2)} · ${formatNumber(listing.cantidad_resenas)} reseñas históricas · ${escapeHtml(priceText)}</p></div>
+    <div class="gallery">${images.map((image) => `<img src="${escapeHtml(image.url)}" alt="Foto de ${escapeHtml(listing.titulo || 'alojamiento')}" loading="lazy">`).join('') || '<div class="empty">Sin fotos disponibles</div>'}</div>
     <div class="detail-grid"><div><h3 class="section-title">Últimas reseñas visibles</h3>${reviews.length ? reviews.map((review) => `<div class="review"><div class="review-top"><span class="review-name">${escapeHtml(review.nombre || 'Huésped')} · ${'★'.repeat(number(review.calificacion))}</span><span class="review-date">${escapeHtml(review.fecha || '')}</span></div><p>${escapeHtml(review.comentario || '')}</p><small>${escapeHtml(review.contexto_estadia || '')}</small></div>`).join('') : '<p class="review-date">No hay reseñas en el fragmento visible.</p>'}</div>
       <aside><h3 class="section-title">Datos rápidos</h3><div class="facts"><div class="fact"><small>Fotos</small><strong>${formatNumber(number(listing.total_imagenes, images.length))}</strong></div><div class="fact"><small>Reseñas visibles</small><strong>${formatNumber(number(listing.total_resenas, reviews.length))}</strong></div><div class="fact"><small>Superanfitrión</small><strong>${listing.es_superanfitrion ? 'Sí' : 'No'}</strong></div><div class="fact"><small>Favorito</small><strong>${listing.es_favorito_entre_huespedes ? 'Sí' : 'No'}</strong></div></div><a class="detail-button" style="margin-top:1rem;width:100%" href="${escapeHtml(listing.url)}" target="_blank" rel="noreferrer">Ver anuncio en Airbnb ↗</a></aside></div></div>`;
   $('#details').showModal();
@@ -99,7 +136,58 @@ async function loadDataset(source, file = null) {
   state.listings = state.data.resultados || [];
   summary();
   render();
-  renderDatasetList();
+  renderDatasetFilter();
+}
+
+function ownListing(listing, index) {
+  const reviews = listing.ultimas_resenas || [];
+  const rating = reviews.length ? reviews.reduce((sum, review) => sum + number(review.calificacion), 0) / reviews.length : 0;
+  return {
+    ...listing,
+    rank_airbnb: index + 1,
+    nota_resena: rating,
+    cantidad_resenas: number(listing.total_resenas, reviews.length),
+    imagenes: listing.imagenes || [],
+    es_favorito_entre_huespedes: false,
+    es_superanfitrion: false
+  };
+}
+
+async function loadOwnListings() {
+  const response = await fetch('/propios_json/airbnb-deptos-propios.json', { cache: 'no-store' });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const ownData = await response.json();
+  state.selectedFile = null;
+  state.data = { ...ownData, ciudad: 'Temuco', resultados: (ownData.departamentos || []).map(ownListing) };
+  state.listings = state.data.resultados;
+  summary();
+  render();
+}
+
+async function selectCollection(collection) {
+  if (collection === state.collection) return;
+  state.collection = collection;
+  renderCollection();
+  try {
+    if (collection === 'own') {
+      await loadOwnListings();
+    } else {
+      const file = state.selectedFile || state.datasets[0]?.file;
+      if (!file) throw new Error('No hay capturas de Airbnb disponibles.');
+      await loadDataset(datasetPath(file), file);
+    }
+    const url = new URL(location.href);
+    if (collection === 'own') {
+      url.searchParams.set('collection', 'own');
+      url.searchParams.delete('json');
+    } else {
+      url.searchParams.delete('collection');
+      if (state.selectedFile) url.searchParams.set('json', state.selectedFile);
+    }
+    history.replaceState(null, '', url);
+  } catch (error) {
+    $('#notice').textContent = `No se pudo cargar la colección: ${error.message}`;
+  }
 }
 
 async function load() {
@@ -107,13 +195,18 @@ async function load() {
     const indexResponse = await fetch('/api/datasets', { cache: 'no-store' });
     if (!indexResponse.ok) throw new Error(`No se pudo leer el índice de JSON (HTTP ${indexResponse.status})`);
     state.datasets = await indexResponse.json();
-    renderDatasetList();
-    if (requestedData) {
-      await loadDataset(requestedData, requestedData.split('/').pop());
-    } else if (state.datasets[0]) {
-      await loadDataset(datasetPath(state.datasets[0].file), state.datasets[0].file);
+    renderDatasetFilter();
+    if (requestedCollection === 'own') {
+      state.collection = 'own';
+      renderCollection();
+      await loadOwnListings();
     } else {
-      throw new Error('No hay archivos airbnb-temuco-*.json en datos_json/.');
+      const requestedFile = requestedData ? requestedData.split('/').pop() : null;
+      const initialFile = state.datasets.some((dataset) => dataset.file === requestedFile)
+        ? requestedFile
+        : state.datasets[0]?.file;
+      if (!initialFile) throw new Error('No hay archivos airbnb-temuco-*.json en busqueda_json/.');
+      await loadDataset(datasetPath(initialFile), initialFile);
     }
   } catch (error) {
     $('#notice').textContent = 'No se pudo cargar el JSON.';
@@ -125,24 +218,24 @@ $('#search').addEventListener('input', (event) => { state.query = event.target.v
 $('#sort').addEventListener('change', (event) => { state.sort = event.target.value; render(); });
 $('#favorites').addEventListener('change', (event) => { state.favorites = event.target.checked; render(); });
 $('#superhosts').addEventListener('change', (event) => { state.superhosts = event.target.checked; render(); });
-$('#listings').addEventListener('click', (event) => { const button = event.target.closest('[data-detail]'); if (button) openDetails(button.dataset.detail); });
-$('#dates-toggle').addEventListener('click', () => {
-  const sidebar = document.querySelector('.dataset-sidebar');
-  const collapsed = sidebar.classList.toggle('is-collapsed');
-  $('#dates-toggle').setAttribute('aria-expanded', String(!collapsed));
+document.querySelector('.collection-switch').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-collection]');
+  if (button) selectCollection(button.dataset.collection);
 });
-$('#dataset-list').addEventListener('click', async (event) => {
-  const button = event.target.closest('[data-dataset]');
-  if (!button || button.dataset.dataset === state.selectedFile) return;
+$('#dataset-filter').addEventListener('change', async (event) => {
+  const file = event.target.value;
+  if (!file || file === state.selectedFile) return;
   try {
-    await loadDataset(datasetPath(button.dataset.dataset), button.dataset.dataset);
+    await loadDataset(datasetPath(file), file);
     const url = new URL(location.href);
-    url.searchParams.set('json', button.dataset.dataset);
+    url.searchParams.set('json', file);
     history.replaceState(null, '', url);
   } catch (error) {
-    $('#notice').textContent = `No se pudo cargar ${button.dataset.dataset}: ${error.message}`;
+    $('#notice').textContent = `No se pudo cargar ${file}: ${error.message}`;
+    renderDatasetFilter();
   }
 });
+$('#listings').addEventListener('click', (event) => { const button = event.target.closest('[data-detail]'); if (button) openDetails(button.dataset.detail); });
 $('#close-details').addEventListener('click', () => $('#details').close());
 $('#details').addEventListener('click', (event) => { if (event.target === $('#details')) $('#details').close(); });
 load();

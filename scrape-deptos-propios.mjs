@@ -5,6 +5,7 @@ import { resolve, basename } from 'node:path';
 import { execSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
+const AIRBNB_ORIGIN = 'https://www.airbnb.cl';
 const DEPARTAMENTOS = [
   { nombre_referencia: 'depto-huellas-5', url: 'https://www.airbnb.cl/rooms/1466957756186656359' },
   { nombre_referencia: 'depto-huellas-6', url: 'https://www.airbnb.cl/h/deptohuellas6' },
@@ -15,13 +16,15 @@ const DEPARTAMENTOS = [
 ];
 
 function parseArgs(argv) {
-  const args = { out: './datos_json', headed: false, push: false };
+  const args = { out: './propios_json', headed: false, push: false, checkin: null, nights: 2 };
   for (let index = 0; index < argv.length; index += 1) {
     if (argv[index] === '--headed') args.headed = true;
     else if (argv[index] === '--push' || argv[index] === '--git-push') args.push = true;
     else if (argv[index] === '--out' && argv[index + 1]) args.out = argv[++index];
+    else if (argv[index] === '--checkin' && /^\d{4}-\d{2}-\d{2}$/.test(argv[index + 1] || '')) args.checkin = argv[++index];
+    else if (argv[index] === '--nights' && Number(argv[index + 1]) > 0) args.nights = Number(argv[++index]);
     else if (argv[index] === '--help' || argv[index] === '-h') {
-      console.log('Uso: npm run scrape:propios -- [--out ./datos_json] [--headed] [--push]');
+      console.log('Uso: npm run scrape:propios -- [--checkin AAAA-MM-DD] [--nights 2] [--out ./propios_json] [--headed] [--push]');
       process.exit(0);
     } else throw new Error(`Opción desconocida: ${argv[index]}`);
   }
@@ -35,6 +38,96 @@ function normalizedText(value) {
 function firstNumber(text, expression) {
   const value = text.match(expression)?.[1];
   return value ? Number(value) : null;
+}
+
+function addDays(date, days) {
+  const result = new Date(`${date}T12:00:00`);
+  result.setDate(result.getDate() + days);
+  return result.toISOString().slice(0, 10);
+}
+
+function defaultCheckin() {
+  return addDays(new Date().toISOString().slice(0, 10), 21);
+}
+
+function formatClp(amount) {
+  return `$${new Intl.NumberFormat('es-CL').format(Math.round(amount))} CLP`;
+}
+
+function precioPorNoche(text) {
+  const price = '(?:CLP\\s*)?\\$\\s*[\\d.,]+(?:\\s*CLP)?';
+  const match = text.match(new RegExp(`(${price})\\s*por\\s*(\\d+)\\s*noches?`, 'i'));
+  if (!match) return null;
+  const total = Number(match[1].replace(/[^\d]/g, ''));
+  const nights = Number(match[2]);
+  if (!total || !nights) return null;
+  return { precio_por_noche: formatClp(total / nights), precio_estadia: match[1].replace(/\s+/g, ' ').trim(), noches: nights };
+}
+
+function urlConFechas(url, checkin, nights) {
+  const listingUrl = new URL(url, AIRBNB_ORIGIN);
+  listingUrl.searchParams.set('check_in', checkin);
+  listingUrl.searchParams.set('check_out', addDays(checkin, nights));
+  listingUrl.searchParams.set('adults', '2');
+  return listingUrl.toString();
+}
+
+function normalizePhotoUrl(value) {
+  const url = new URL(value, AIRBNB_ORIGIN);
+  url.searchParams.set('im_w', '1200');
+  return url;
+}
+
+async function fotosAlojamiento(page) {
+  const photos = new Map();
+  const capturePhotos = async (scope) => {
+    const urls = await scope.locator('img').evaluateAll((images) => images
+      .map((image) => image.currentSrc || image.getAttribute('src'))
+      .filter((url) => url && url.includes('/pictures/hosting/') && !url.startsWith('data:'))
+    ).catch(() => []);
+    for (const value of urls) {
+      const normalized = normalizePhotoUrl(value);
+      photos.set(normalized.pathname, normalized.toString());
+    }
+  };
+
+  await page.evaluate(() => window.scrollTo(0, 0)).catch(() => undefined);
+  await page.waitForTimeout(300);
+  await capturePhotos(page);
+  const showAll = page.getByRole('button', { name: /Mostrar todas las fotos/i }).first();
+  if (!(await showAll.count())) return [...photos.values()].map((url, id) => ({ id, url }));
+
+  try {
+    await showAll.click({ timeout: 10_000 });
+    const gallery = page.getByRole('dialog').last();
+    await gallery.waitFor({ state: 'visible', timeout: 10_000 });
+    let previousCount = -1;
+    let unchangedRounds = 0;
+    for (let index = 0; index < 30; index += 1) {
+      await capturePhotos(gallery);
+      const currentCount = photos.size;
+      const scrollState = await gallery.evaluate((element) => ({
+        before: element.scrollTop,
+        height: element.scrollHeight,
+        viewport: element.clientHeight
+      })).catch(() => ({ before: 0, height: 0, viewport: 0 }));
+      await gallery.evaluate((element) => element.scrollBy(0, Math.max(element.clientHeight * 0.85, 600))).catch(() => undefined);
+      await page.waitForTimeout(700);
+      const after = await gallery.evaluate((element) => element.scrollTop).catch(() => scrollState.before);
+      if (currentCount === previousCount && after === scrollState.before) unchangedRounds += 1;
+      else unchangedRounds = 0;
+      if (unchangedRounds >= 2 || (scrollState.height > 0 && after + scrollState.viewport >= scrollState.height - 4)) {
+        await capturePhotos(gallery);
+        break;
+      }
+      previousCount = currentCount;
+    }
+  } catch (error) {
+    console.warn(`No se pudieron leer todas las fotos: ${error.message}`);
+  } finally {
+    await page.keyboard.press('Escape').catch(() => undefined);
+  }
+  return [...photos.values()].map((url, id) => ({ id, url }));
 }
 
 function parseStructuredData(values) {
@@ -113,13 +206,15 @@ async function ultimasResenas(page, limit = 5) {
   }, limit);
 }
 
-async function extraerDepartamento(page, departamento) {
-  await page.goto(departamento.url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+async function extraerDepartamento(page, departamento, checkin, nights) {
+  const checkout = addDays(checkin, nights);
+  await page.goto(urlConFechas(departamento.url, checkin, nights), { waitUntil: 'domcontentloaded', timeout: 60_000 });
   const heading = page.locator('h1').first();
   await heading.waitFor({ state: 'visible', timeout: 30_000 });
   // Airbnb muestra el encabezado antes que el resumen del alojamiento. Esperar y
   // desplazar un poco hace que se materialicen las características públicas.
   await page.waitForTimeout(2_000);
+  const imagenes = await fotosAlojamiento(page);
   await page.evaluate(() => window.scrollTo(0, 700));
   await page.waitForTimeout(1_000);
   const [titulo, bodyText, jsonScripts] = await Promise.all([
@@ -131,6 +226,7 @@ async function extraerDepartamento(page, departamento) {
   const schema = parseStructuredData(jsonScripts);
   const address = schema.address ?? {};
   const id = page.url().match(/\/rooms\/(\d+)/)?.[1] ?? null;
+  const tarifa = precioPorNoche(texto);
   const resenas = await ultimasResenas(page);
   const servicios = await amenidades(page);
 
@@ -145,6 +241,12 @@ async function extraerDepartamento(page, departamento) {
     camas: firstNumber(texto, /(\d+)\s+camas?/i),
     banos: firstNumber(texto, /(\d+)\s+ba[ñn]os?/i),
     descripcion: schema.description ? normalizedText(schema.description) : null,
+    precio_por_noche: tarifa?.precio_por_noche ?? null,
+    precio_estadia: tarifa?.precio_estadia ?? null,
+    noches_consultadas: tarifa?.noches ?? nights,
+    checkin_precio: checkin,
+    checkout_precio: checkout,
+    imagenes,
     ultimas_resenas: resenas,
     servicios
   };
@@ -158,15 +260,16 @@ async function main() {
   const context = await browser.newContext({ locale: 'es-CL', viewport: { width: 1440, height: 1100 } });
   const page = await context.newPage();
   const resultados = [];
+  const checkin = args.checkin || defaultCheckin();
 
   try {
     for (const departamento of DEPARTAMENTOS) {
       console.log(`[${resultados.length + 1}/${DEPARTAMENTOS.length}] Consultando ${departamento.nombre_referencia}...`);
-      const resultado = await extraerDepartamento(page, departamento);
-      resultado.total_imagenes = 0;
+      const resultado = await extraerDepartamento(page, departamento, checkin, args.nights);
+      resultado.total_imagenes = resultado.imagenes.length;
       resultado.total_resenas = resultado.ultimas_resenas.length;
       resultados.push(resultado);
-      console.log(`[${resultados.length}/${DEPARTAMENTOS.length}] ${departamento.nombre_referencia}: ${resultado.total_resenas} reseñas guardadas.`);
+      console.log(`[${resultados.length}/${DEPARTAMENTOS.length}] ${departamento.nombre_referencia}: ${resultado.total_imagenes} fotos, ${resultado.total_resenas} reseñas, ${resultado.precio_por_noche || 'precio no disponible'}.`);
     }
   } finally {
     await browser.close();

@@ -6,7 +6,7 @@ import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WEB_DIR = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const OUTPUT_DIR = join(WEB_DIR, 'datos_json');
+const OUTPUT_DIR = join(WEB_DIR, 'busqueda_json');
 const PORT = Number(process.env.PORT || 8080);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml' };
 

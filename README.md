@@ -34,7 +34,7 @@ npx playwright install chromium
 
 * **Especificar fechas explícitas y subir automáticamente a Git (`git add`, `commit` y `push`):**
   ```bash
-  npm run scrape -- --checkin 2026-08-28 --checkout 2026-08-31 --out ./datos_json --push
+  npm run scrape -- --checkin 2026-08-28 --checkout 2026-08-31 --out ./busqueda_json --push
   ```
 
 * **Ver el navegador mientras trabaja (modo visible):**
@@ -47,10 +47,10 @@ npx playwright install chromium
 ## 📊 Descripción de los Componentes
 
 ### Scraper Principal (`scrape-airbnb-temuco.mjs`)
-Genera un JSON con los metadatos, ranking, URL, precio, las cinco reseñas públicas más recientes y los totales `total_imagenes`/`total_resenas` de cada anuncio.
+Genera un JSON en `busqueda_json/` con los metadatos, ranking, URL, precio, las cinco reseñas públicas más recientes y los totales `total_imagenes`/`total_resenas` de cada anuncio.
 
 ### Departamentos Propios (`scrape-deptos-propios.mjs`)
-Genera `datos_json/airbnb-deptos-propios.json` con título, URL, capacidad, dormitorios, camas, baños, descripción y reseñas públicas.
+Genera `propios_json/airbnb-deptos-propios.json` con título, URL, capacidad, dormitorios, camas, baños, descripción y reseñas públicas.
 * **Ejecutar y subir automáticamente a Git:**
   ```bash
   npm run scrape:propios -- --push
@@ -58,7 +58,7 @@ Genera `datos_json/airbnb-deptos-propios.json` con título, URL, capacidad, dorm
 
 ### Vista Web Local (`web/server.mjs`)
 Permite explorar los archivos JSON generados en una interfaz con filtros, ordenación, fotos y reseñas.
-La barra lateral detecta automáticamente los archivos `airbnb-temuco-*.json` en la carpeta `datos_json/`.
+La barra lateral detecta automáticamente los archivos `airbnb-temuco-*.json` en la carpeta `busqueda_json/`.
 
 ---
 

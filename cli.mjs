@@ -1,30 +1,36 @@
 import fs from 'fs';
 import path from 'path';
 
-const salidaDir = path.resolve('datos_json');
+const busquedaDir = path.resolve('busqueda_json');
+const propiosDir = path.resolve('propios_json');
 
-if (!fs.existsSync(salidaDir)) {
-  console.log('❌ No existe la carpeta datos_json/. Ejecuta primero `npm run scrape`.');
-  process.exit(1);
-}
-
-// Buscar archivos json de resultados
 const argFile = process.argv[2];
 let fileToRead = null;
 
 if (argFile) {
   fileToRead = path.resolve(argFile);
 } else {
-  const jsonFiles = fs.readdirSync(salidaDir)
-    .filter(f => f.startsWith('airbnb-temuco-') && f.endsWith('.json'))
-    .sort()
-    .reverse();
+  let jsonFiles = [];
+  let targetDir = busquedaDir;
+  if (fs.existsSync(busquedaDir)) {
+    jsonFiles = fs.readdirSync(busquedaDir)
+      .filter(f => f.startsWith('airbnb-temuco-') && f.endsWith('.json'))
+      .sort()
+      .reverse();
+  }
+  if (jsonFiles.length === 0 && fs.existsSync(propiosDir)) {
+    targetDir = propiosDir;
+    jsonFiles = fs.readdirSync(propiosDir)
+      .filter(f => f.endsWith('.json'))
+      .sort()
+      .reverse();
+  }
 
   if (jsonFiles.length === 0) {
-    console.log('❌ No se encontraron archivos JSON de resultados en datos_json/.');
+    console.log('❌ No se encontraron archivos JSON en busqueda_json/ ni propios_json/. Ejecuta primero `npm run scrape`.');
     process.exit(1);
   }
-  fileToRead = path.join(salidaDir, jsonFiles[0]);
+  fileToRead = path.join(targetDir, jsonFiles[0]);
 }
 
 console.log(`\n==================================================`);

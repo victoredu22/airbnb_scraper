@@ -13,18 +13,26 @@
     </header>
 
     <main class="app-layout">
-      <aside class="dataset-sidebar" aria-label="Historial de búsquedas">
-        <div class="sidebar-heading"><p class="eyebrow">HISTORIAL</p><button id="dates-toggle" class="dates-toggle" type="button" aria-expanded="true" aria-controls="dataset-panel"><span>Fechas</span><span class="toggle-icon" aria-hidden="true">⌃</span></button><p>Elige una captura para explorar sus anuncios.</p></div>
-        <div id="dataset-panel"><div id="dataset-list" class="dataset-list" aria-live="polite"><div class="sidebar-loading">Cargando JSON…</div></div></div>
+      <aside class="dataset-sidebar" aria-label="Colecciones de departamentos">
+        <nav class="collection-switch" aria-label="Tipo de departamentos">
+          <button class="collection-button active" data-collection="airbnb" type="button" aria-pressed="true">Departamentos Airbnb</button>
+          <button class="collection-button" data-collection="own" type="button" aria-pressed="false">Departamentos propios</button>
+        </nav>
       </aside>
       <section class="shell content">
-      <section class="page-heading"><p class="eyebrow">AIRBNB · TEMUCO</p><h1>Alojamientos en Temuco</h1><p>Compara las capturas de búsqueda por fecha, con fotos y reseñas públicas recientes.</p></section>
+      <section class="page-heading"><p id="collection-label" class="eyebrow">AIRBNB · TEMUCO</p><h1 id="page-title">Alojamientos en Temuco</h1><p id="page-description">Compara las capturas de búsqueda por fecha, con fotos y reseñas públicas recientes.</p></section>
       <section id="summary" class="summary" aria-live="polite"></section>
 
       <section class="toolbar" aria-label="Filtros">
         <label class="searchbox">
           <span aria-hidden="true">⌕</span>
           <input id="search" type="search" placeholder="Buscar por nombre, ID o reseña…" autocomplete="off">
+        </label>
+        <label class="selectbox date-filter">
+          <span>Fechas</span>
+          <select id="dataset-filter" aria-label="Fechas de estadía cargadas">
+            <option value="">Cargando fechas…</option>
+          </select>
         </label>
         <label class="selectbox">
           <span>Ordenar</span>

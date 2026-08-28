@@ -1,5 +1,5 @@
 {
-  "obtenido_en_utc": "2026-08-28T22:00:47.660Z",
+  "obtenido_en_utc": "2026-08-28T22:44:26.637Z",
   "departamentos": [
     {
       "nombre_referencia": "depto-huellas-5",
@@ -12,6 +12,77 @@
       "camas": 1,
       "banos": 1,
       "descripcion": null,
+      "precio_por_noche": "$37.515 CLP",
+      "precio_estadia": "$75,030 CLP",
+      "noches_consultadas": 2,
+      "checkin_precio": "2026-09-22",
+      "checkout_precio": "2026-09-24",
+      "imagenes": [
+        {
+          "id": 0,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/3e1a57f2-2a3c-4c63-ad1f-21fd6ae47307.jpeg?im_w=1200"
+        },
+        {
+          "id": 1,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/fe1637e5-ac74-4384-bcd6-9f24ed0f05a6.jpeg?im_w=1200"
+        },
+        {
+          "id": 2,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/97745efc-727d-4c82-8d1a-4703899ac891.jpeg?im_w=1200"
+        },
+        {
+          "id": 3,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/3de0619c-a541-4d9a-9e38-c78c5fc258a0.jpeg?im_w=1200"
+        },
+        {
+          "id": 4,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/8d1445c7-b5fc-4803-a3d0-cf31144c4866.jpeg?im_w=1200"
+        },
+        {
+          "id": 5,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/a9693376-2f62-40d0-b022-86b95d55e790.jpeg?im_w=1200"
+        },
+        {
+          "id": 6,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/ceec47df-9f35-4883-bf55-d2b5e835368e.jpeg?im_w=1200"
+        },
+        {
+          "id": 7,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/08ce37f3-8935-4191-80a8-1b8a70d4b8a9.jpeg?im_w=1200"
+        },
+        {
+          "id": 8,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/d7d77224-81c8-405f-8ac8-a9308d2e3b88.jpeg?im_w=1200"
+        },
+        {
+          "id": 9,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/74bc426e-fda9-4b49-8c72-17c5eea80412.jpeg?im_w=1200"
+        },
+        {
+          "id": 10,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/e352cfab-2a9e-4b08-9bba-13d83d6cfa8c.jpeg?im_w=1200"
+        },
+        {
+          "id": 11,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/8e98bf80-750e-439f-b2a6-98bf99be4c03.jpeg?im_w=1200"
+        },
+        {
+          "id": 12,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/00934cb4-3a20-4b49-9606-43c549ec4825.jpeg?im_w=1200"
+        },
+        {
+          "id": 13,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/f4cd75d7-fe35-451c-882d-8d977abaeed0.jpeg?im_w=1200"
+        },
+        {
+          "id": 14,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/5634eda2-c9c6-4dbe-b818-6b9c41fa6f75.jpeg?im_w=1200"
+        },
+        {
+          "id": 15,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/d0182a94-6d13-44ed-b61b-9b3f26f91051.jpeg?im_w=1200"
+        }
+      ],
       "ultimas_resenas": [
         {
           "nombre": "Rosana",
@@ -55,7 +126,7 @@
         }
       ],
       "servicios": [],
-      "total_imagenes": 0,
+      "total_imagenes": 16,
       "total_resenas": 5
     },
     {
@@ -69,6 +140,73 @@
       "camas": 1,
       "banos": 1,
       "descripcion": null,
+      "precio_por_noche": null,
+      "precio_estadia": null,
+      "noches_consultadas": 2,
+      "checkin_precio": "2026-09-22",
+      "checkout_precio": "2026-09-24",
+      "imagenes": [
+        {
+          "id": 0,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/10bfd017-4439-4f20-a13f-09d2c9db9cb2.jpeg?im_w=1200"
+        },
+        {
+          "id": 1,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/bee93599-95ea-459c-884f-8bd62fadd8d9.jpeg?im_w=1200"
+        },
+        {
+          "id": 2,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/d270308c-0792-4c9e-89cf-bfc3261d220e.jpeg?im_w=1200"
+        },
+        {
+          "id": 3,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/d0f25669-cbdd-49ea-8e9e-63c0d59f6dec.jpeg?im_w=1200"
+        },
+        {
+          "id": 4,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/6228df99-ffe4-418d-bc64-21b45c5f67d8.jpeg?im_w=1200"
+        },
+        {
+          "id": 5,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/7d9ed3af-6d64-4864-be6b-a4a16d25fd61.jpeg?im_w=1200"
+        },
+        {
+          "id": 6,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/a0b42fc1-8165-407a-9b95-feee40288f51.jpeg?im_w=1200"
+        },
+        {
+          "id": 7,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/ea427cd7-17ee-4e9e-aeb2-aa313e41204e.jpeg?im_w=1200"
+        },
+        {
+          "id": 8,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/af24a0ee-7cfb-4e59-9a27-3812c29a601f.jpeg?im_w=1200"
+        },
+        {
+          "id": 9,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/ede1edd1-ae0b-4026-bbbf-1d02e07766f5.jpeg?im_w=1200"
+        },
+        {
+          "id": 10,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/b9ed074b-b3bd-4da3-9c08-8f0f1ecf9ea3.jpeg?im_w=1200"
+        },
+        {
+          "id": 11,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/1ff4afa5-c113-423b-abad-b20d74bcf74e.jpeg?im_w=1200"
+        },
+        {
+          "id": 12,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/6234fbd0-0fbf-4243-9539-7cdc07129cda.jpeg?im_w=1200"
+        },
+        {
+          "id": 13,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/def091f2-d877-4607-8253-8c19be4c62a5.jpeg?im_w=1200"
+        },
+        {
+          "id": 14,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1553183591538875456/original/604bd9b6-5c4b-4425-9304-1a7863840fd5.jpeg?im_w=1200"
+        }
+      ],
       "ultimas_resenas": [
         {
           "nombre": "Fer",
@@ -103,16 +241,16 @@
           "comentario": "Excelente lugar, cumple con todo lo que ofrece. El anfitrión muy amable y siempre dispuesto a hacer la estadía mucho más agradable"
         },
         {
-          "nombre": "Emanuel",
-          "perfil_url": "https://www.airbnb.cl/users/profile/1653708150449957478",
-          "calificacion": 5,
+          "nombre": "Ma",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1476674168692546944",
+          "calificacion": 3,
           "fecha": "abril de 2026",
           "contexto_estadia": "Estadía de varias noches",
-          "comentario": "la verdad nos encanto el lugar estaba muy cerca de todo, literalmente a 2 cuadras, me respondieron rapidísimo todas las dudas, la cama muchos dicen que era dura y la verdad es que si y fue algo hermoso se me fueron todos los dolores y dormimos increíble."
+          "comentario": "El equipo de cocina era muy limitado. Cuando llegamos, el piso estaba mojado por una heladera que goteaba. Al parecer, nadie revisó el departamento antes de nuestra llegada.Sería más generoso si fuera una persona particular la que alquilara ese departamento. En este caso, se trata de una cooperación, así que creo que podrían hacerlo mejor."
         }
       ],
       "servicios": [],
-      "total_imagenes": 0,
+      "total_imagenes": 15,
       "total_resenas": 5
     },
     {
@@ -126,15 +264,82 @@
       "camas": 2,
       "banos": 1,
       "descripcion": null,
-      "ultimas_resenas": [
+      "precio_por_noche": null,
+      "precio_estadia": null,
+      "noches_consultadas": 2,
+      "checkin_precio": "2026-09-22",
+      "checkout_precio": "2026-09-24",
+      "imagenes": [
         {
-          "nombre": "Majo",
-          "perfil_url": "https://www.airbnb.cl/users/profile/1481167623030603737",
-          "calificacion": 4,
-          "fecha": "julio de 2026",
-          "contexto_estadia": "Estadía de alrededor de una semana",
-          "comentario": "Bastante cómodo, el wifi y el agua caliente nunca tuvo problemas. El único problema es que estaba sucio, como si no hubieran barrido."
+          "id": 0,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/9e14dc4a-18df-4d23-bc75-98d1dc4e1b7b.jpeg?im_w=1200"
         },
+        {
+          "id": 1,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/23665398-d966-463b-8b89-c263bf32a692.jpeg?im_w=1200"
+        },
+        {
+          "id": 2,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/6692ca29-8093-46a3-91f0-10227bdc65d3.jpeg?im_w=1200"
+        },
+        {
+          "id": 3,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/6c041797-d78e-4a88-b253-e88a4a426de8.jpeg?im_w=1200"
+        },
+        {
+          "id": 4,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/5885c0d3-5a1a-4b3c-9ecf-aaa2a2a2aded.jpeg?im_w=1200"
+        },
+        {
+          "id": 5,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/9ba63cbf-371e-4584-a9a2-3ada638c724a.jpeg?im_w=1200"
+        },
+        {
+          "id": 6,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/58052346-bcb9-4e34-a91e-76155357265b.jpeg?im_w=1200"
+        },
+        {
+          "id": 7,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/ba37f3fc-0058-4308-b5cc-b80e57207987.jpeg?im_w=1200"
+        },
+        {
+          "id": 8,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/51d4f6a6-54e7-447a-b5cf-fca4dda3d89f.jpeg?im_w=1200"
+        },
+        {
+          "id": 9,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/f0a98957-af36-4c9c-a013-076f1e662d56.jpeg?im_w=1200"
+        },
+        {
+          "id": 10,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/1711cab7-b6f0-4850-9376-91e3e7d7f6d4.jpeg?im_w=1200"
+        },
+        {
+          "id": 11,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/b8e43f78-fd3c-4ab8-ab9f-84b2a7fa4edc.jpeg?im_w=1200"
+        },
+        {
+          "id": 12,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/cdfcfa29-340d-46a2-990b-af72aa84b429.jpeg?im_w=1200"
+        },
+        {
+          "id": 13,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/da49c8fc-1685-4ae4-a68a-59c93b0a6334.jpeg?im_w=1200"
+        },
+        {
+          "id": 14,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/6a666031-ee6b-40e0-9246-390679825180.jpeg?im_w=1200"
+        },
+        {
+          "id": 15,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/1b1a4864-80e6-45e9-8f99-0872ef5a19f0.jpeg?im_w=1200"
+        },
+        {
+          "id": 16,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1600295695417664933/original/a488cab1-6e57-428e-8b6b-0c67e3113622.jpeg?im_w=1200"
+        }
+      ],
+      "ultimas_resenas": [
         {
           "nombre": "Vanessa",
           "perfil_url": "https://www.airbnb.cl/users/profile/1505594898726933315",
@@ -142,6 +347,14 @@
           "fecha": "julio de 2026",
           "contexto_estadia": "Estadía de alrededor de una semana",
           "comentario": "Excelente costo-beneficio. La ubicación es muy buena. Está en un lugar tranquilo, y pudimos caminar hasta el centro y hasta la Universidad Católica de Temuco. El anfitrión responde a los mensajes con mucha rapidez. El único punto a mejorar es que la cocina tenía pocos utensilios.En general, no hay nada de lo que quejarse. El anfitrión proporcionó mantas cálidas, almohadas y toallas. También hay un calentador en la sala de estar, y el agua de los lavabos y de la ducha está caliente. También nos sentimos seguros en las instalaciones y en la zona. Las casas vecinas son tranquilas.¡Lo recomiendo encarecidamente!"
+        },
+        {
+          "nombre": "Majo",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1481167623030603737",
+          "calificacion": 4,
+          "fecha": "julio de 2026",
+          "contexto_estadia": "Estadía de alrededor de una semana",
+          "comentario": "Bastante cómodo, el wifi y el agua caliente nunca tuvo problemas. El único problema es que estaba sucio, como si no hubieran barrido."
         },
         {
           "nombre": "Fabricio",
@@ -169,7 +382,7 @@
         }
       ],
       "servicios": [],
-      "total_imagenes": 0,
+      "total_imagenes": 17,
       "total_resenas": 5
     },
     {
@@ -183,6 +396,77 @@
       "camas": 1,
       "banos": 1,
       "descripcion": null,
+      "precio_por_noche": "$37.515 CLP",
+      "precio_estadia": "$75,030 CLP",
+      "noches_consultadas": 2,
+      "checkin_precio": "2026-09-22",
+      "checkout_precio": "2026-09-24",
+      "imagenes": [
+        {
+          "id": 0,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/3e1a57f2-2a3c-4c63-ad1f-21fd6ae47307.jpeg?im_w=1200"
+        },
+        {
+          "id": 1,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/fe1637e5-ac74-4384-bcd6-9f24ed0f05a6.jpeg?im_w=1200"
+        },
+        {
+          "id": 2,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/97745efc-727d-4c82-8d1a-4703899ac891.jpeg?im_w=1200"
+        },
+        {
+          "id": 3,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/3de0619c-a541-4d9a-9e38-c78c5fc258a0.jpeg?im_w=1200"
+        },
+        {
+          "id": 4,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/8d1445c7-b5fc-4803-a3d0-cf31144c4866.jpeg?im_w=1200"
+        },
+        {
+          "id": 5,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/a9693376-2f62-40d0-b022-86b95d55e790.jpeg?im_w=1200"
+        },
+        {
+          "id": 6,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/ceec47df-9f35-4883-bf55-d2b5e835368e.jpeg?im_w=1200"
+        },
+        {
+          "id": 7,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/08ce37f3-8935-4191-80a8-1b8a70d4b8a9.jpeg?im_w=1200"
+        },
+        {
+          "id": 8,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/d7d77224-81c8-405f-8ac8-a9308d2e3b88.jpeg?im_w=1200"
+        },
+        {
+          "id": 9,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/74bc426e-fda9-4b49-8c72-17c5eea80412.jpeg?im_w=1200"
+        },
+        {
+          "id": 10,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/e352cfab-2a9e-4b08-9bba-13d83d6cfa8c.jpeg?im_w=1200"
+        },
+        {
+          "id": 11,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/8e98bf80-750e-439f-b2a6-98bf99be4c03.jpeg?im_w=1200"
+        },
+        {
+          "id": 12,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/00934cb4-3a20-4b49-9606-43c549ec4825.jpeg?im_w=1200"
+        },
+        {
+          "id": 13,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/f4cd75d7-fe35-451c-882d-8d977abaeed0.jpeg?im_w=1200"
+        },
+        {
+          "id": 14,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/5634eda2-c9c6-4dbe-b818-6b9c41fa6f75.jpeg?im_w=1200"
+        },
+        {
+          "id": 15,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1466957756186656359/original/d0182a94-6d13-44ed-b61b-9b3f26f91051.jpeg?im_w=1200"
+        }
+      ],
       "ultimas_resenas": [
         {
           "nombre": "Rosana",
@@ -226,7 +510,7 @@
         }
       ],
       "servicios": [],
-      "total_imagenes": 0,
+      "total_imagenes": 16,
       "total_resenas": 5
     },
     {
@@ -240,51 +524,37 @@
       "camas": 3,
       "banos": 1,
       "descripcion": null,
-      "ultimas_resenas": [
+      "precio_por_noche": null,
+      "precio_estadia": null,
+      "noches_consultadas": 2,
+      "checkin_precio": "2026-09-22",
+      "checkout_precio": "2026-09-24",
+      "imagenes": [
         {
-          "nombre": "Pedro",
-          "perfil_url": "https://www.airbnb.cl/users/profile/1490377812547042902",
-          "calificacion": 5,
-          "fecha": "julio de 2026",
-          "contexto_estadia": "Con niños",
-          "comentario": "buen lugar"
+          "id": 0,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1520689019533149861/original/f25a4107-e803-4ba0-80b3-a4a8d5627ebc.jpeg?im_w=1200"
         },
         {
-          "nombre": "Luis",
-          "perfil_url": "https://www.airbnb.cl/users/profile/1480502040647101568",
-          "calificacion": 5,
-          "fecha": "junio de 2026",
-          "contexto_estadia": "Estadía de varias noches",
-          "comentario": "todo tal cual se publica, tranquilo y bien equipado"
+          "id": 1,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1520689019533149861/original/4b9db8e0-5927-4c24-94e6-110de2657050.jpeg?im_w=1200"
         },
         {
-          "nombre": "Nicolás",
-          "perfil_url": "https://www.airbnb.cl/users/profile/1693716876253234610",
-          "calificacion": 5,
-          "fecha": "junio de 2026",
-          "contexto_estadia": "Estadía de una noche",
-          "comentario": "Lugar tranquilo, responde rápido"
+          "id": 2,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1520689019533149861/original/c33b4209-c587-4468-b9c2-27a8330825cc.jpeg?im_w=1200"
         },
         {
-          "nombre": "Cieran",
-          "perfil_url": "https://www.airbnb.cl/users/profile/1489622504402015315",
-          "calificacion": 4,
-          "fecha": "junio de 2026",
-          "contexto_estadia": "Estadía de una noche",
-          "comentario": "Bonito espacio privado y limpio en el centro para usarlo como base para aventuras por Temuco.En un hospedaje típico faltaban mantas, pero el anfitrión se ofreció a proporcionar más si las necesitábamos.No había nada adicional para hacer que nuestra estadía fuera única, pero en general no había nada de qué quejarse"
+          "id": 3,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1520689019533149861/original/9432150c-719f-4877-b079-b61cc619fd91.jpeg?im_w=1200"
         },
         {
-          "nombre": "Manuel",
-          "perfil_url": "https://www.airbnb.cl/users/profile/1694570998736670222",
-          "calificacion": 5,
-          "fecha": "mayo de 2026",
-          "contexto_estadia": "Estadía de una noche",
-          "comentario": "Estuvo bien"
+          "id": 4,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1520689019533149861/original/dc3ac329-ca15-43b5-b01c-545588a9b7e7.jpeg?im_w=1200"
         }
       ],
+      "ultimas_resenas": [],
       "servicios": [],
-      "total_imagenes": 0,
-      "total_resenas": 5
+      "total_imagenes": 5,
+      "total_resenas": 0
     },
     {
       "nombre_referencia": "depto-huellas-5-alias",
@@ -297,6 +567,77 @@
       "camas": 1,
       "banos": 1,
       "descripcion": null,
+      "precio_por_noche": "$33.261 CLP",
+      "precio_estadia": "$66,522 CLP",
+      "noches_consultadas": 2,
+      "checkin_precio": "2026-09-22",
+      "checkout_precio": "2026-09-24",
+      "imagenes": [
+        {
+          "id": 0,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/afbbc9bc-6d46-4516-ae6b-58370f5caa7d.jpeg?im_w=1200"
+        },
+        {
+          "id": 1,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/8148c28b-fe12-4fb8-ab80-1c567d0e4193.jpeg?im_w=1200"
+        },
+        {
+          "id": 2,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/3dd41b86-ae68-4c60-9e90-d599afad015c.jpeg?im_w=1200"
+        },
+        {
+          "id": 3,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/1c130662-3977-4ec3-bf26-380ec22c460a.jpeg?im_w=1200"
+        },
+        {
+          "id": 4,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/ce32ff9c-f47e-47c9-ba6f-80ca273f6aed.jpeg?im_w=1200"
+        },
+        {
+          "id": 5,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/be5794a4-c1a8-4b10-96f8-6c5eba4defa4.jpeg?im_w=1200"
+        },
+        {
+          "id": 6,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/1b545e99-8982-468b-812a-c87776acf845.jpeg?im_w=1200"
+        },
+        {
+          "id": 7,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/84a6e498-0958-48ae-acc7-0bcd13a8d042.jpeg?im_w=1200"
+        },
+        {
+          "id": 8,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/3e6966fc-3278-4143-9706-d3b7d1cf0af9.jpeg?im_w=1200"
+        },
+        {
+          "id": 9,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/c2d1eea4-68c4-41cd-9912-40059607a409.jpeg?im_w=1200"
+        },
+        {
+          "id": 10,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/07f58741-5591-49ee-9b1f-b9e76c2602cd.jpeg?im_w=1200"
+        },
+        {
+          "id": 11,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/92a22135-d9bc-40a1-a3f4-7cb11b322d82.jpeg?im_w=1200"
+        },
+        {
+          "id": 12,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/5d19fb0a-125d-4ad2-9b33-fbe788e37131.jpeg?im_w=1200"
+        },
+        {
+          "id": 13,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/10a6d639-99e4-4e4c-b568-887e93b5ab0a.jpeg?im_w=1200"
+        },
+        {
+          "id": 14,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/e14d2be8-95ac-4218-9fff-fa4c14f4bb70.jpeg?im_w=1200"
+        },
+        {
+          "id": 15,
+          "url": "https://a0.muscache.com/im/pictures/hosting/Hosting-1485592448915171702/original/6011b748-9251-4968-b0ad-e8c94d1674b2.jpeg?im_w=1200"
+        }
+      ],
       "ultimas_resenas": [
         {
           "nombre": "María Graciela",
@@ -315,20 +656,20 @@
           "comentario": "Excelente departamento, muy cómodo y luminoso. Está bien ubicado con todo lo necesario para una estadía agradable. El espacio es funcional, limpio y acogedor. Ideal tanto para viajes cortos como para estancias más largas. Muy recomendable"
         },
         {
-          "nombre": "Claudia Elizabeth",
-          "perfil_url": "https://www.airbnb.cl/users/profile/1568685301643960918",
-          "calificacion": 4,
-          "fecha": "febrero de 2026",
-          "contexto_estadia": "Estadía de varias noches",
-          "comentario": "Departamento limpio y céntrico."
-        },
-        {
           "nombre": "Ingrid",
           "perfil_url": "https://www.airbnb.cl/users/profile/1485881475952216142",
           "calificacion": 5,
           "fecha": "enero de 2026",
           "contexto_estadia": "Estadía de varias noches",
           "comentario": "Ubicación 10 de 10, excelente comunicación con Jorge, muy amable al momento de resolver dudas. Nos gustó la cercanía que tiene el lugar con el centro, cementerio y etc. Recomendable totalmente."
+        },
+        {
+          "nombre": "Claudia Elizabeth",
+          "perfil_url": "https://www.airbnb.cl/users/profile/1568685301643960918",
+          "calificacion": 4,
+          "fecha": "febrero de 2026",
+          "contexto_estadia": "Estadía de varias noches",
+          "comentario": "Departamento limpio y céntrico."
         },
         {
           "nombre": "Benjamin",
@@ -340,7 +681,7 @@
         }
       ],
       "servicios": [],
-      "total_imagenes": 0,
+      "total_imagenes": 16,
       "total_resenas": 5
     }
   ]

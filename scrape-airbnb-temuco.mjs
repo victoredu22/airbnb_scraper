@@ -19,7 +19,7 @@ const DETAIL_PAUSE_MS = 1_500;
 function usage(message) {
   if (message) console.error(`Error: ${message}\n`);
   console.log(`Uso:
-  npm run scrape -- [--checkin 2026-08-15] [--checkout 2026-08-17] [--out ./datos_json] [--headed] [--push]
+  npm run scrape -- [--checkin 2026-08-15] [--checkout 2026-08-17] [--out ./busqueda_json] [--headed] [--push]
 
 El filtro es siempre: Temuco, Chile; alojamiento completo; 2 huéspedes; 2 o más noches.
 Sin fechas, usa hoy en Chile y checkout dos días después.
@@ -29,7 +29,7 @@ La fecha de checkout debe ser al menos dos días posterior a checkin.
 }
 
 function parseArgs(argv) {
-  const args = { headed: false, out: './datos_json', push: false };
+  const args = { headed: false, out: './busqueda_json', push: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') usage();
