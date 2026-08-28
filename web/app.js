@@ -11,13 +11,13 @@ const stars = (rating) => `${'★'.repeat(Math.round(number(rating)))}${'☆'.re
 const reviewText = (listing) => listing.ultimas_resenas?.[0]?.comentario || 'Sin reseña visible en el bloque público.';
 
 function datasetPath(file) {
-  return `/salida/${encodeURIComponent(file)}`;
+  return `/datos_json/${encodeURIComponent(file)}`;
 }
 
 function renderDatasetList() {
   const list = $('#dataset-list');
   if (!state.datasets.length) {
-    list.innerHTML = '<div class="sidebar-loading">No hay JSON en salida/.</div>';
+    list.innerHTML = '<div class="sidebar-loading">No hay JSON en datos_json/.</div>';
     return;
   }
   list.innerHTML = state.datasets.map((dataset) => `<button class="dataset-button ${dataset.file === state.selectedFile ? 'active' : ''}" data-dataset="${escapeHtml(dataset.file)}" type="button"><span class="dataset-date">${escapeHtml(formatDate(dataset.checkin))} → ${escapeHtml(formatDate(dataset.checkout))}</span><span class="dataset-meta">${formatNumber(dataset.resultados)} anuncios · ${escapeHtml(dataset.file)}</span></button>`).join('');
@@ -113,7 +113,7 @@ async function load() {
     } else if (state.datasets[0]) {
       await loadDataset(datasetPath(state.datasets[0].file), state.datasets[0].file);
     } else {
-      throw new Error('No hay archivos airbnb-temuco-*.json en salida/.');
+      throw new Error('No hay archivos airbnb-temuco-*.json en datos_json/.');
     }
   } catch (error) {
     $('#notice').textContent = 'No se pudo cargar el JSON.';

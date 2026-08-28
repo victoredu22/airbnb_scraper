@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
 import { mkdir, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { resolve, basename } from 'node:path';
+import { execSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const AIRBNB_ORIGIN = 'https://www.airbnb.cl';
@@ -18,21 +19,26 @@ const DETAIL_PAUSE_MS = 1_500;
 function usage(message) {
   if (message) console.error(`Error: ${message}\n`);
   console.log(`Uso:
-  npm run scrape -- [--checkin 2026-08-15] [--checkout 2026-08-17] [--out ./salida] [--headed]
+  npm run scrape -- [--checkin 2026-08-15] [--checkout 2026-08-17] [--out ./datos_json] [--headed] [--push]
 
-El filtro es siempre: Temuco, Chile; alojamiento completo; 2 huéspedes; 2 noches.
+El filtro es siempre: Temuco, Chile; alojamiento completo; 2 huéspedes; 2 o más noches.
 Sin fechas, usa hoy en Chile y checkout dos días después.
-La fecha de checkout debe ser exactamente dos días posterior a checkin.`);
+La fecha de checkout debe ser al menos dos días posterior a checkin.
+--push: realiza automáticamente git add, commit y push del JSON generado.`);
   process.exit(message ? 1 : 0);
 }
 
 function parseArgs(argv) {
-  const args = { headed: false, out: './salida' };
+  const args = { headed: false, out: './datos_json', push: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') usage();
     if (arg === '--headed') {
       args.headed = true;
+      continue;
+    }
+    if (arg === '--push' || arg === '--git-push') {
+      args.push = true;
       continue;
     }
     if (['--checkin', '--checkout', '--out'].includes(arg)) {
@@ -323,10 +329,14 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const checkin = args.checkin ?? todayInChile();
   const checkinDate = isoDate(checkin, 'checkin');
-  const expectedCheckout = addDays(checkinDate, 2);
-  const checkout = args.checkout ?? expectedCheckout;
-  isoDate(checkout, 'checkout');
-  if (checkout !== expectedCheckout) usage(`checkout debe ser ${expectedCheckout} para una estadía de dos noches seguidas`);
+  const minCheckout = addDays(checkinDate, 2);
+  const checkout = args.checkout ?? minCheckout;
+  const checkoutDate = isoDate(checkout, 'checkout');
+
+  const diffNights = Math.round((checkoutDate - checkinDate) / (1000 * 60 * 60 * 24));
+  if (diffNights < 2) {
+    usage(`la fecha de checkout debe ser al menos 2 días posterior a checkin (mínimo: ${minCheckout})`);
+  }
 
   const outputDir = resolve(args.out);
   await mkdir(outputDir, { recursive: true });
@@ -351,7 +361,7 @@ async function main() {
     }
     const metadata = {
       ciudad: 'Temuco, Chile',
-      filtro: 'Alojamiento completo, 2 huéspedes, 2 noches, límites geográficos de Temuco',
+      filtro: `Alojamiento completo, 2 huéspedes, ${diffNights} noches, límites geográficos de Temuco`,
       checkin,
       checkout,
       obtenido_en_utc: new Date().toISOString(),
@@ -360,14 +370,33 @@ async function main() {
       resultados: listings
     };
     const stem = `airbnb-temuco-${checkin}-${checkout}`;
-    await writeFile(resolve(outputDir, `${stem}.json`), `${JSON.stringify(metadata, null, 2)}\n`);
+    const targetFile = resolve(outputDir, `${stem}.json`);
+    await writeFile(targetFile, `${JSON.stringify(metadata, null, 2)}\n`);
     console.log(`Listo: ${listings.length} anuncios exportados.`);
-    console.log(resolve(outputDir, `${stem}.json`));
+    console.log(targetFile);
+
+    if (args.push) {
+      gitPushFile(targetFile);
+    }
   } catch (error) {
     console.error(`No se pudo obtener el ranking: ${error.message}`);
     process.exitCode = 1;
   } finally {
     await browser.close();
+  }
+}
+
+function gitPushFile(filePath) {
+  try {
+    console.log(`\n📤 Subiendo ${filePath} al repositorio Git...`);
+    execSync(`git add -f "${filePath}"`, { stdio: 'inherit' });
+    const filename = basename(filePath);
+    const commitMsg = `chore(data): actualizar reporte ${filename}`;
+    execSync(`git commit -m "${commitMsg}"`, { stdio: 'inherit' });
+    execSync('git push', { stdio: 'inherit' });
+    console.log('✅ Archivo subido exitosamente a Git.');
+  } catch (err) {
+    console.error(`⚠️ Error en git add/commit/push: ${err.message}`);
   }
 }
 

@@ -1,62 +1,67 @@
-# Airbnb Temuco — top 10 departamentos
+# Airbnb Temuco — Scraper & Visualizador
 
-Este script abre la búsqueda pública de Airbnb y exporta los diez primeros alojamientos completos que Airbnb muestra para Temuco, Chile, para una estadía de **dos noches consecutivas** y dos huéspedes.
+Este script abre la búsqueda pública de Airbnb y exporta los alojamientos que muestra para Temuco, Chile.
 
-El ranking se conserva como el orden de aparición de Airbnb, ya que Airbnb no publica una clasificación objetiva de "mejor" departamento. El contenido y el orden pueden variar según disponibilidad, fechas y sesión.
+---
 
-## Instalación
+## 🚀 Guía Rápida de Ejecución
 
-Requiere Node.js 20 o superior.
+Ubicación del proyecto: `/Users/victorcurilao/Desktop/workspace/huellas/airbnb-temuco-scraper`
 
+### 1. Instalación previa (solo la primera vez)
 ```bash
-cd /Users/victorcurilao/Desktop/workspace/huellas/airbnb-temuco-scraper
 npm install
 npx playwright install chromium
 ```
 
-## Ejecución
+### 2. Comandos de Ejecución
 
-```bash
-npm run scrape
-```
+| Comando | Descripción |
+| :--- | :--- |
+| `npm run scrape` | **Scraper Principal:** Exporta los primeros 10 departamentos de Temuco |
+| `npm run scrape:propios` | **Departamentos Propios:** Exporta las características de los departamentos configurados |
+| `npm run cli` | **Visor Terminal:** Muestra una tabla en consola con el último reporte JSON extraído |
+| `npm run web` | **Servidor Web Local:** Inicia la vista web en [http://127.0.0.1:8080/web/](http://127.0.0.1:8080/web/) |
 
-Sin argumentos consulta desde **hoy en Chile** y calcula el checkout dos días después. También se puede indicar una fecha explícita:
+---
 
-```bash
-npm run scrape -- --checkin 2026-08-15 --checkout 2026-08-17 --out ./salida
-```
+## 🛠️ Ejemplos de uso del Scraper Principal (`npm run scrape`)
 
-Para ver el navegador mientras trabaja:
+* **Ejecución básica (fechas automáticas desde hoy):**
+  ```bash
+  npm run scrape
+  ```
 
-```bash
-npm run scrape -- --checkin 2026-08-15 --headed
-```
+* **Especificar fechas explícitas y subir automáticamente a Git (`git add`, `commit` y `push`):**
+  ```bash
+  npm run scrape -- --checkin 2026-08-28 --checkout 2026-08-31 --out ./datos_json --push
+  ```
 
-Genera un JSON con los metadatos, ranking, URL, precio, las cinco reseñas públicas más recientes y los totales `total_imagenes`/`total_resenas` de cada anuncio cuando Airbnb los muestra. Las reseñas se leen únicamente desde los bloques `role="listitem"` ya presentes en la página del anuncio; no se abre el panel completo ni se pulsa “Mostrar más”.
+* **Ver el navegador mientras trabaja (modo visible):**
+  ```bash
+  npm run scrape -- --checkin 2026-09-01 --headed
+  ```
 
-Los detalles se procesan de forma secuencial, con una pausa breve entre anuncios, para mantener una frecuencia de consulta baja.
+---
 
-## Límites
+## 📊 Descripción de los Componentes
 
+### Scraper Principal (`scrape-airbnb-temuco.mjs`)
+Genera un JSON con los metadatos, ranking, URL, precio, las cinco reseñas públicas más recientes y los totales `total_imagenes`/`total_resenas` de cada anuncio.
+
+### Departamentos Propios (`scrape-deptos-propios.mjs`)
+Genera `datos_json/airbnb-deptos-propios.json` con título, URL, capacidad, dormitorios, camas, baños, descripción y reseñas públicas.
+* **Ejecutar y subir automáticamente a Git:**
+  ```bash
+  npm run scrape:propios -- --push
+  ```
+
+### Vista Web Local (`web/server.mjs`)
+Permite explorar los archivos JSON generados en una interfaz con filtros, ordenación, fotos y reseñas.
+La barra lateral detecta automáticamente los archivos `airbnb-temuco-*.json` en la carpeta `datos_json/`.
+
+---
+
+## ⚠️ Límites y Consideraciones
 - No intenta resolver CAPTCHA, bloqueos ni eludir controles de Airbnb; si aparece alguno, se guarda una captura de diagnóstico.
 - Úsalo respetando los términos aplicables de Airbnb y solo para consultas de baja frecuencia.
-
-## Características de tus departamentos
-
-Para exportar las características públicas de los cinco enlaces configurados:
-
-```bash
-npm run scrape:propios
-```
-
-Genera `salida/airbnb-deptos-propios.json`, con título, URL, capacidad, dormitorios, camas, baños, descripción, las cinco reseñas públicas más recientes (`ultimas_resenas`), `total_resenas` y servicios que Airbnb muestre públicamente.
-
-## Vista web local
-
-Para explorar el último JSON en una interfaz con filtros, orden, fotos y reseñas:
-
-```bash
-npm run web
-```
-
-Luego abre [http://127.0.0.1:8080/web/](http://127.0.0.1:8080/web/). La barra lateral detecta automáticamente todos los archivos `airbnb-temuco-*.json` que existan en `salida/` y los ordena por fecha de extracción; cada nueva ejecución aparecerá como una opción adicional.

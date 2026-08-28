@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
 import { mkdir, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { resolve, basename } from 'node:path';
+import { execSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const DEPARTAMENTOS = [
@@ -14,12 +15,13 @@ const DEPARTAMENTOS = [
 ];
 
 function parseArgs(argv) {
-  const args = { out: './salida', headed: false };
+  const args = { out: './datos_json', headed: false, push: false };
   for (let index = 0; index < argv.length; index += 1) {
     if (argv[index] === '--headed') args.headed = true;
+    else if (argv[index] === '--push' || argv[index] === '--git-push') args.push = true;
     else if (argv[index] === '--out' && argv[index + 1]) args.out = argv[++index];
     else if (argv[index] === '--help' || argv[index] === '-h') {
-      console.log('Uso: npm run scrape:propios -- [--out ./salida] [--headed]');
+      console.log('Uso: npm run scrape:propios -- [--out ./datos_json] [--headed] [--push]');
       process.exit(0);
     } else throw new Error(`Opción desconocida: ${argv[index]}`);
   }
@@ -171,8 +173,28 @@ async function main() {
   }
 
   const resultado = { obtenido_en_utc: new Date().toISOString(), departamentos: resultados };
-  await writeFile(resolve(outputDir, 'airbnb-deptos-propios.json'), `${JSON.stringify(resultado, null, 2)}\n`);
+  const targetFile = resolve(outputDir, 'airbnb-deptos-propios.json');
+  await writeFile(targetFile, `${JSON.stringify(resultado, null, 2)}\n`);
   console.log(`Listo: ${resultados.length} departamentos exportados.`);
+  console.log(targetFile);
+
+  if (args.push) {
+    gitPushFile(targetFile);
+  }
+}
+
+function gitPushFile(filePath) {
+  try {
+    console.log(`\n📤 Subiendo ${filePath} al repositorio Git...`);
+    execSync(`git add -f "${filePath}"`, { stdio: 'inherit' });
+    const filename = basename(filePath);
+    const commitMsg = `chore(data): actualizar reporte ${filename}`;
+    execSync(`git commit -m "${commitMsg}"`, { stdio: 'inherit' });
+    execSync('git push', { stdio: 'inherit' });
+    console.log('✅ Archivo subido exitosamente a Git.');
+  } catch (err) {
+    console.error(`⚠️ Error en git add/commit/push: ${err.message}`);
+  }
 }
 
 main().catch((error) => {

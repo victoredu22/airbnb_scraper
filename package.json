@@ -6,6 +6,7 @@
   "scripts": {
     "scrape": "node scrape-airbnb-temuco.mjs",
     "scrape:propios": "node scrape-deptos-propios.mjs",
+    "cli": "node cli.mjs",
     "web": "node web/server.mjs"
   },
   "dependencies": {
